@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5B21E6">
+<meta name="description" content="مسابقة قصيرة من 16 مرحلة في الاتصال التسويقي: ضع كل بطاقة في صندوقها الصحيح قبل انتهاء الدقيقة.">
+<meta property="og:title" content="أبطال الاتصال التسويقي">
+<meta property="og:description" content="مسابقة قصيرة من 16 مرحلة في الاتصال التسويقي: ضع كل بطاقة في صندوقها الصحيح قبل انتهاء الدقيقة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFD23F'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%236C2BD9'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23FF3D8B'/%3E%3C/svg%3E">
+<title>أبطال الاتصال التسويقي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one phone-sized column on a festive gradient. White "sticker" surfaces carry the reading text;
+   text that sits straight on the gradient uses the on-background colours. Surfaces re-scope --ink/--muted/--line/--accent. */
+:root{
+  --bg:#7A2BE2; --bg-a:#5B21E6; --bg-b:#A62BE8; --bg-c:#FF4F9A;
+  --on-bg:#FFFFFF; --on-bg-muted:#F3E6FF; --on-bg-line:rgba(255,255,255,.45); --glass:rgba(30,10,84,.34);
+  --surface:#FFFFFF; --card:#FFFDF5; --s-ink:#24124D; --s-muted:#63568A; --s-line:#E4D8FB; --s-accent:#B5129A;
+  --primary:#6C2BD9; --hot:#FF3D8B; --sun:#FFD23F; --sun-deep:#D99A00; --sun-ink:#2A1454;
+  --aqua:#19D9C3; --orange:#FF9A3D; --sky:#59C2FF;
+  --good:#3DDC84; --good-ink:#0B7A47; --good-soft:#D9FBE8; --on-good:#0B2A1A;
+  --bad:#E11D48; --bad-ink:#C81440; --bad-soft:#FFE1E8; --ice:#8FDCFF;
+  --gold:#FFC629; --gold-ink:#946500; --gold-soft:#FFF3C4; --silver:#C9D3E0; --silver-ink:#55657A; --bronze:#F08A4B; --bronze-ink:#A84E1A;
+  --stk-bg:#FFFDF5; --stk-num:#6C2BD9; --stk-ink:#24124D;
+  --shadow:0 12px 28px rgba(31,8,84,.28);
+  --f-display:"Lalezar","Readex Pro",system-ui,sans-serif;
+  --f-body:"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif;
+  --ink:var(--on-bg); --muted:var(--on-bg-muted); --line:var(--on-bg-line); --accent:var(--sun);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#2A0F6B; --bg-a:#170A45; --bg-b:#4A1790; --bg-c:#A3195B; --glass:rgba(10,4,40,.48);
+  --surface:#251650; --card:#2E1C60; --s-ink:#F5EEFF; --s-muted:#C3B4E8; --s-line:#4A3785; --s-accent:#FFD23F;
+  --good-ink:#5BE89B; --good-soft:#11402E; --bad-ink:#FF8FA6; --bad-soft:#521632;
+  --gold-ink:#FFD23F; --gold-soft:#4A3A12; --silver-ink:#D6DEE9; --bronze-ink:#F6A26B;
+  --shadow:0 12px 28px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#2A0F6B; --bg-a:#170A45; --bg-b:#4A1790; --bg-c:#A3195B; --glass:rgba(10,4,40,.48);
+  --surface:#251650; --card:#2E1C60; --s-ink:#F5EEFF; --s-muted:#C3B4E8; --s-line:#4A3785; --s-accent:#FFD23F;
+  --good-ink:#5BE89B; --good-soft:#11402E; --bad-ink:#FF8FA6; --bad-soft:#521632;
+  --gold-ink:#FFD23F; --gold-soft:#4A3A12; --silver-ink:#D6DEE9; --bronze-ink:#F6A26B;
+  --shadow:0 12px 28px rgba(0,0,0,.5); color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--bg);
+  background-image:radial-gradient(circle at 10% 6%,rgba(255,210,63,.38) 0,transparent 24%),radial-gradient(circle at 96% 30%,rgba(25,217,195,.34) 0,transparent 26%),radial-gradient(circle at 4% 72%,rgba(89,194,255,.3) 0,transparent 24%),linear-gradient(165deg,var(--bg-a) 0%,var(--bg-b) 48%,var(--bg-c) 100%);
+  color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent}
+.app{max-width:520px;margin:0 auto;padding-block:18px 28px;display:flex;flex-direction:column;gap:16px;min-height:100vh;min-height:100dvh}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;line-height:1.15}
+h2{font-size:1.8rem;color:var(--accent);text-shadow:0 2px 0 rgba(31,8,84,.18)}
+/* surfaces: dark text on white (or light text on deep purple at night) */
+.panel,.card,.rk,.rev,.note{--ink:var(--s-ink);--muted:var(--s-muted);--line:var(--s-line);--accent:var(--s-accent);color:var(--ink)}
+.panel h2,.card h2{text-shadow:none}
+
+.brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.brand b{color:var(--accent);font-weight:700}
+.iconbtn{border:1.5px solid var(--line);background:var(--glass);border-radius:999px;padding:4px 12px;font-size:.78rem;white-space:nowrap}
+.hero{display:flex;flex-direction:column;gap:6px}
+.hero h1{font-size:clamp(2.5rem,11.4vw,3.7rem);color:var(--ink);text-shadow:0 5px 0 rgba(31,8,84,.28);animation:drop .7s cubic-bezier(.2,1.5,.4,1)}
+.hero h1 span{color:var(--sun);display:block}
+.hero p{margin:0;color:var(--muted);max-width:42ch}
+@keyframes drop{from{transform:translateY(-30px) scale(.8) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.panel{background:var(--surface);border-radius:24px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.field input{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:1.1rem;font-weight:600;width:100%}
+.field input:focus{border-color:var(--primary)}
+.err{color:var(--bad-ink);font-size:.8rem;min-height:1.2em}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.78rem;color:var(--muted);text-align:center}
+.rules div{display:flex;flex-direction:column;gap:2px;background:var(--glass);border-radius:16px;padding:8px 4px}
+.rules b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;color:var(--sun)}
+.cta{border:0;border-radius:18px;background:var(--sun);color:var(--sun-ink);padding:15px 16px;font-size:1.15rem;font-weight:700;display:flex;justify-content:center;align-items:center;gap:8px;
+  box-shadow:0 6px 0 var(--sun-deep),0 16px 26px rgba(31,8,84,.3);transition:transform .08s,box-shadow .08s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sun-deep)}
+.cta.beat{animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.035)}}
+.cta[disabled]{opacity:.45;cursor:default}
+.ghost{border:2px solid var(--line);background:var(--glass);border-radius:16px;padding:12px;font-weight:600}
+.panel .ghost{background:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seclabel{font-size:.8rem;color:var(--muted);font-weight:600}
+.foot{font-size:.74rem;color:var(--muted);text-align:center}
+
+/* ---------- map ---------- */
+.who{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.who .nm{font-family:var(--f-display);font-size:1.8rem;line-height:1.1;color:var(--ink);overflow-wrap:anywhere;text-shadow:0 3px 0 rgba(31,8,84,.25)}
+.who .tot{text-align:left;font-size:.75rem;color:var(--muted)}
+.who .tot b{display:block;font-family:var(--f-display);font-weight:400;font-size:2.1rem;color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.rank-title{font-size:.84rem;font-weight:700;color:var(--accent);margin-top:2px}
+.progress{height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--aqua));border-radius:99px}
+.ladder{font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;background:var(--sun);font-size:.78rem;font-weight:700;color:var(--sun-ink)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stg{position:relative;border:2px solid var(--line);background:var(--glass);border-radius:18px;padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center;color:var(--ink)}
+button.stg{font:inherit;cursor:pointer}
+.stg .num{font-family:var(--f-display);font-size:1.4rem;line-height:1}
+.stg .lbl{font-size:.62rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+.stg.next{border-color:#fff;background:var(--sun);color:var(--sun-ink);animation:pulse 1.4s ease-in-out infinite}
+.stg.lock{opacity:.62}
+.stg.done{border-color:transparent;background:transparent;padding:0;gap:2px}
+.stg.done:active{transform:scale(.94)}
+.stg svg{width:100%;max-width:78px;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(31,8,84,.22))}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,255,255,.28)}}
+
+/* ---------- reward ---------- */
+.reward{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.reward .stk{width:180px;max-width:60%;animation:land .7s cubic-bezier(.2,1.4,.3,1)}
+.reward .stk svg{width:100%;height:auto;display:block}
+@keyframes land{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.tier{font-weight:700}
+.big{font-family:var(--f-display);font-size:3.4rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.78rem;color:var(--muted);width:100%}
+.stats b{display:block;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.breakdown{width:100%;display:flex;flex-direction:column;gap:4px;font-size:.84rem;border-top:2px dashed var(--line);padding-top:10px}
+.breakdown div{display:flex;justify-content:space-between;gap:10px}
+.breakdown b{font-variant-numeric:tabular-nums}
+.breakdown .plus b{color:var(--good-ink)}
+.promo{font-weight:700;background:var(--gold-soft);border:2px solid var(--gold);border-radius:14px;padding:8px 14px}
+.cert{border:4px solid var(--sun);text-align:center;align-items:center}
+.cont{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- play ---------- */
+.hud{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:var(--glass);border-radius:18px;padding:8px 14px}
+.score{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;min-width:3ch}
+.combo{font-family:var(--f-display);font-size:1.3rem;color:var(--sun);min-width:2.6ch;text-align:left;transition:transform .2s}
+.combo.pop{transform:scale(1.5) rotate(-8deg)}
+.timebar{height:14px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.timebar i{position:absolute;inset:0 0 0 auto;background:linear-gradient(90deg,var(--sun),var(--aqua));border-radius:99px;transition:width .25s linear}
+.timebar.low i{background:var(--bad);animation:blink .5s steps(2) infinite}
+.timebar.ice i{background:var(--ice);animation:none}
+@keyframes blink{50%{opacity:.55}}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);padding-inline:4px}
+.tag{font-weight:700;color:var(--sun-ink);background:var(--sun);border-radius:99px;padding:1px 10px;font-size:.72rem}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)} .dots i.cur{background:var(--sun)}
+.app:has(.hud){gap:11px;padding-block:12px 14px}
+.stage{position:relative;flex:1;min-height:190px;display:grid;place-items:center;touch-action:none}
+.count{font-family:var(--f-display);font-size:7rem;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(31,8,84,.3);animation:boom .5s cubic-bezier(.2,1.5,.4,1)}
+.count.go{font-size:4.4rem;color:var(--sun)}
+@keyframes boom{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+.card{position:relative;width:100%;max-width:400px;background:var(--card);border:4px solid var(--sun);border-radius:24px;padding:18px 16px 20px;box-shadow:0 8px 0 rgba(31,8,84,.22),var(--shadow);text-align:center;display:flex;flex-direction:column;gap:10px;user-select:none;-webkit-user-select:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;will-change:transform}
+.card .ch{align-self:center;font-size:.72rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);border-radius:99px;padding:2px 10px}
+.card .q{font-size:1.2rem;font-weight:600;line-height:1.55;text-wrap:balance}
+.card .hint{font-size:.75rem;color:var(--muted)}
+.card.dragging{transition:none}
+.card.enter{transform:translateY(30px) scale(.9) rotate(3deg);opacity:0}
+.card.wrong{animation:shake .4s;border-color:var(--bad)}
+.card.gold{border-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--card) 60%);box-shadow:0 0 0 5px rgba(255,198,41,.55),0 0 44px rgba(255,198,41,.85);animation:glow 1s ease-in-out infinite}
+.card .gd{align-self:center;font-size:.8rem;font-weight:700;color:var(--sun-ink);background:var(--gold);border-radius:99px;padding:2px 12px}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(255,198,41,.4),0 0 60px rgba(255,198,41,1)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.float{position:absolute;top:6px;font-family:var(--f-display);font-size:2.1rem;color:var(--sun);text-shadow:0 3px 0 rgba(31,8,84,.35);pointer-events:none;animation:up .8s forwards}
+.float.minus{color:#fff;background:var(--bad);border-radius:99px;padding:0 12px;font-size:1.5rem;text-shadow:none}
+@keyframes up{to{transform:translateY(-56px) scale(1.2);opacity:0}}
+.bins{display:grid;gap:10px}
+.bins.c2{grid-template-columns:1fr 1fr}
+.bins.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bins.c4{grid-template-columns:1fr 1fr}
+.bin{border:3px solid #fff;background:var(--aqua);color:var(--sun-ink);border-radius:18px;padding:10px 6px;font-weight:700;font-size:.95rem;line-height:1.35;min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  box-shadow:0 5px 0 rgba(31,8,84,.32);transition:background .15s,transform .12s,box-shadow .12s;min-width:0;overflow-wrap:anywhere}
+.bin:nth-child(2){background:var(--sun)} .bin:nth-child(3){background:var(--orange)} .bin:nth-child(4){background:var(--sky)}
+.bin small{font-weight:600;font-size:.68rem;opacity:.7}
+.bin:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(31,8,84,.32)}
+.bin.lean{transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 5px 0 rgba(31,8,84,.32)}
+.bin.ok,.bin.reveal{background:var(--good);color:var(--on-good)}
+.bin.no{background:var(--bad);color:#fff}
+.bin.reveal{box-shadow:0 0 0 5px #fff,0 5px 0 rgba(31,8,84,.32)}
+.helpers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help{border:2px dashed var(--line);background:var(--glass);border-radius:14px;padding:6px 6px;font-size:.82rem;font-weight:600;display:flex;justify-content:center;align-items:center;gap:6px}
+.help[disabled]{opacity:.38;cursor:default}
+.toast{min-height:3.2em;font-size:.84rem;text-align:center;line-height:1.5;background:var(--glass);border-radius:14px;padding:8px 12px;display:grid;place-items:center}
+.toast b{color:var(--sun)}
+
+/* ---------- review + board ---------- */
+.review{display:flex;flex-direction:column;gap:8px}
+.rev{background:var(--surface);border-radius:14px;padding:12px 14px;font-size:.86rem;display:flex;flex-direction:column;gap:4px}
+.rev .rq{font-weight:600}
+.rev .ra{color:var(--good-ink);font-weight:600}
+.rev .rd{color:var(--muted);font-size:.8rem;font-weight:400}
+.board{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:10px;background:var(--surface);border:3px solid transparent;border-radius:16px;padding:9px 12px;box-shadow:0 4px 0 rgba(31,8,84,.2)}
+.rk.adm{grid-template-columns:2.2em 1fr auto auto}
+.rk .p{font-family:var(--f-display);font-size:1.25rem;text-align:center;color:var(--muted);line-height:2.2em;width:2.2em;height:2.2em;border-radius:50%}
+.rk:nth-child(1) .p{background:var(--gold);color:var(--sun-ink)} .rk:nth-child(2) .p{background:var(--silver);color:var(--sun-ink)} .rk:nth-child(3) .p{background:var(--bronze);color:var(--sun-ink)}
+.rk .n{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.rk .n small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.rk .s{font-family:var(--f-display);font-size:1.4rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.rk .x{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:4px 8px;font-size:.72rem;color:var(--bad-ink);white-space:nowrap}
+.rk.me{border-color:var(--sun);background:var(--gold-soft)}
+.lead{display:flex;flex-direction:column;gap:8px}
+.lead:empty{display:none}
+.board.mini{gap:6px}
+.board.tight{gap:5px}
+.board.tight .rk{padding:2px 10px;border-radius:13px}
+.board.tight .rk .p{font-size:.92rem;width:1.7em;height:1.7em;line-height:1.7em}
+.board.tight .rk .n{font-size:.9rem}
+.board.tight .rk .s{font-size:1.08rem;line-height:1.3}
+.tight .rk .n small{display:none}
+.hero.start{gap:2px}
+.hero.start h1{font-size:clamp(2.2rem,10vw,3.3rem);line-height:1.12}
+.err:empty{display:none}
+.ghost.sm{padding:7px 10px;font-size:.84rem;border-width:1.5px;align-self:center}
+.foot.wide{font-size:.8rem;line-height:1.7}
+.lead .note{box-shadow:0 3px 0 rgba(31,8,84,.2)}
+.mini .rk{padding:5px 10px;border-width:2px;box-shadow:0 3px 0 rgba(31,8,84,.2)}
+.mini .rk .p{font-size:1.05rem;width:1.9em;height:1.9em;line-height:1.9em}
+.mini .rk .n{font-size:.92rem}
+.mini .rk .s{font-size:1.15rem}
+.live{display:inline-flex;align-items:center;gap:4px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+.note{font-size:.8rem;background:var(--surface);border-radius:14px;padding:10px 12px;line-height:1.6}
+.note.ok{background:var(--good-soft)}
+.note.warn{background:var(--bad-soft)}
+.note button,.link{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* أبطال الاتصال التسويقي
+   بنك البطاقات: 500 بطاقة في الاتصال التسويقي.
+   لكل موضوع مجموعات فرز؛ كل مجموعة: صناديق b [الاسم، التعريف] وبطاقات c [النص، رقم الصندوق]. */
+document.documentElement.lang="ar"; document.documentElement.dir="rtl";
+const CH = [{"n":1,"t":"مفهوم الاتصال التسويقي","s":[{"b":[["ترميز","تحويل الفكرة إلى كلمات وصور ورموز."],["فك الترميز","تفسير المستقبل للرموز وإعطاؤها معنى."],["تشويش","أي عامل يشوّه الرسالة أو يقطعها في أثناء انتقالها."],["تغذية راجعة","رد فعل المستقبل الذي يعود إلى المرسل، كالشراء أو التعليق أو الاستفسار."]],"c":[["مصمم يحوّل فكرة «الطزاجة» إلى صورة قطرات ندى على الفاكهة",0],["مصمم يختار اللون الأخضر وعبارة «طبيعي 100%» للتعبير عن فكرة المنتج",0],["كاتب يختار كلمات وشعارًا لينقل فكرة «السرعة»",0],["مشاهد يفهم من الصورة أن الفاكهة طازجة",1],["مستقبل يفسّر رمزًا في الإعلان بحسب لغته وثقافته",1],["عميل يفهم من الشعار أن الخدمة سريعة",1],["طالب لا ينتبه لإعلان مطعم بين عشرات المنشورات",2],["انقطاع البث في أثناء عرض الإعلان",2],["رسائل كثيرة تقطع الرسالة قبل أن تصل كاملة",2],["عميلة تعلّق على منشور المتجر تسأل عن السعر",3],["عميل يشتري المنتج بعد مشاهدة الإعلان",3],["شركة تقيس عدد من اتصلوا بخدمة العملاء بعد إعلانها",3],["عميل يستفسر عبر الرسائل الخاصة بعد مشاهدة الإعلان",3]]},{"b":[["نموذج لاسويل","يصف الاتصال بخمسة أسئلة: من يقول؟ ماذا؟ بأي وسيلة؟ لمن؟ بأي تأثير؟"],["نموذج شانون وويفر","صُمم لدراسة نقل الإشارات في الاتصالات الهندسية، وأضاف مفهوم التشويش."],["نموذج شرام","أضاف مجال الخبرة المشترك والتغذية الراجعة؛ فكل طرف يرمّز ويفك الرموز بحسب خبرته."]],"c":[["«من يقول؟ ماذا؟ بأي وسيلة؟ لمن؟ بأي تأثير؟»",0],["نموذج يصف عملية الاتصال بخمسة أسئلة",0],["سؤال «بأي وسيلة؟» الذي يقابل قرار المسوّق في اختيار القناة",0],["سؤال «بأي تأثير؟» الذي يقابل اهتمام المسوّق بقياس الأثر",0],["نموذج صُمم أصلًا لدراسة نقل الإشارات في أنظمة الاتصالات الهندسية",1],["النموذج الذي أضاف مفهوم التشويش",1],["مصدر تشويش يقف في طريق الرسالة بين المرسل والمستقبل",1],["كل طرف يرمّز الرسالة ويفك رموزها بحسب لغته وثقافته وتجاربه",2],["كلما اتسعت المنطقة المشتركة بين الطرفين زادت فرصة الفهم الصحيح",2],["النموذج الذي أضاف مجال الخبرة والتغذية الراجعة",2],["حملة تختار كلمات وصورًا من عالم جمهورها ليفهمها",2]]},{"b":[["علم التسويق","يقدّم «ماذا نقول؟»: القيمة التي يقدمها المنتج والجمهور المستهدف."],["علم الاتصال","يقدّم «كيف نقول؟»: صياغة الرسالة واختيار الوسيلة وفهم مجال خبرة الجمهور."]],"c":[["تحديد القيمة التي يقدمها المنتج",0],["تحديد الشريحة المستهدفة",0],["تحديد حاجات الناس وتلبيتها بطريقة مربحة",0],["ابتكار العروض ذات القيمة للعملاء والشركاء والمجتمع",0],["صياغة الرسالة بكلمات يفهمها الجمهور",1],["اختيار الوسيلة التي تنقل الرسالة",1],["فهم مجال خبرة الجمهور لصياغة رسالة تناسبه",1]]}]},{"n":2,"t":"خصائص وأهداف الاتصال التسويقي","s":[{"b":[["إعلام","يناسب المنتجات الجديدة: تعريف الجمهور بالمنتج ومزاياه وطريقة استخدامه."],["إقناع","يزداد أهمية حين تشتد المنافسة: بناء تفضيل العلامة ودفع الجمهور إلى تجربتها."],["تذكير","يناسب المنتجات الناضجة المعروفة: إبقاء العلامة حاضرة في ذهن العميل."]],"c":[["تطبيق توصيل جديد يشرح للناس طريقة الطلب لأول مرة",0],["خدمة مصرفية جديدة يعرّف إعلانها بمزاياها",0],["منتج جديد في السوق يحتاج الجمهور إلى معرفة طريقة استخدامه",0],["إعلان يشرح فئة منتج لم يعرفها الناس من قبل",0],["منافسة شديدة، والإعلان يقول: «جرّبه اليوم وقارن بنفسك»",1],["حملة هدفها أن يفضّل العميل علامتنا على المنافسين",1],["دفع الجمهور إلى تجربة العلامة بدل المنافس",1],["علامة معروفة منذ سنوات تنشر إعلانًا قصيرًا يبقي اسمها حاضرًا",2],["منتج في مرحلة النضج يعرفه الجميع",2],["لوحة طرق تحمل شعار علامة مشهورة بلا أي تفاصيل",2],["إبقاء العلامة حاضرة في ذهن العميل",2]]},{"b":[["معرفي (تفكير)","البعد المعرفي في هرم التأثير: الوعي ثم المعرفة."],["وجداني (شعور)","البعد الوجداني: الإعجاب ثم التفضيل، وتناسبه الرسائل العاطفية."],["سلوكي (فعل)","البعد السلوكي: الاقتناع ثم الشراء، وتناسبه العروض والحوافز."]],"c":[["الوعي بوجود المنتج",0],["المعرفة بخصائص المنتج",0],["مراحل تناسبها الإعلانات التي تقدم معلومات",0],["الإعجاب بالمنتج",1],["تفضيل المنتج على البدائل",1],["مراحل تناسبها الرسائل العاطفية",1],["الاقتناع بأن شراءه قرار صائب",2],["الشراء الفعلي",2],["مرحلة تناسبها العروض والحوافز",2]]},{"b":[["هدف اتصالي","يُقاس بالوعي والمعرفة والموقف والنية."],["هدف بيعي","يُقاس بحجم المبيعات أو الحصة السوقية، ويتأثر بعوامل كثيرة غير الاتصال."]],"c":[["رفع الوعي بالعلامة",0],["تكوين موقف إيجابي من العلامة",0],["زيادة نية الشراء",0],["تعريف الجمهور بخصائص المنتج",0],["زيادة حجم المبيعات 10%",1],["رفع الحصة السوقية",1],["هدف يتأثر بالسعر والتوزيع والمنافسة فيصعب نسبه إلى رسالة واحدة",1]]},{"b":[["هدف قابل للقياس","منهج DAGMAR: يحدد الجمهور ونقطة البداية ودرجة التغيير والمدة."],["هدف غامض","لا يحدد الجمهور أو نقطة البداية أو مقدار التغيير أو المدة."]],"c":[["«رفع الوعي بالعلامة لدى الشباب في الرياض من 20% إلى 40% خلال ثلاثة أشهر»",0],["«رفع نسبة من يعرفون التطبيق بين طلبة الجامعات من 15% إلى 30% خلال ستة أشهر»",0],["«زيادة الوعي»",1],["«نريد أن يحب الناس علامتنا»",1]]}]},{"n":3,"t":"الاتصال التسويقي والمزيج التسويقي","s":[{"b":[["المزيج الأصلي 4Ps","المنتج والسعر والتوزيع والترويج (مكارثي)."],["إضافات الخدمات","أضاف بومز وبيتنر الأفراد والعمليات والدليل المادي لتسويق الخدمات، فأصبح المزيج 7Ps."]],"c":[["لباقة موظف الاستقبال في الفندق",1],["خطوات حجز الموعد عبر تطبيق العيادة",1],["ديكور العيادة ونظافة صالة الانتظار",1],["المطبوعات والبطاقات التي يستلمها النزيل",1],["الموظفون والعملاء الآخرون الذين يؤثرون في تجربة الخدمة",1],["البيئة الملموسة التي تُقدَّم فيها الخدمة",1],["خصم خاص لطلاب الجامعة على الرسوم",0],["افتتاح فرع جديد في جدة",0],["إطلاق نكهة جديدة من العصير",0],["إعلان ممول على منصات التواصل",0],["تغليف جديد للمنتج",0]]},{"b":[["إعلان","اتصال غير شخصي مدفوع من جهة معروفة عبر وسائل الإعلام."],["تنشيط مبيعات","حوافز قصيرة الأجل تشجع على الشراء أو التجربة."],["علاقات عامة","بناء صورة إيجابية وعلاقات جيدة مع جماهير المنظمة."],["بيع شخصي","اتصال مباشر وجهًا لوجه بين البائع والعميل."]],"c":[["اتصال غير شخصي مدفوع من جهة معروفة",0],["أداة تصل إلى جمهور واسع لكنها لا تتيح حوارًا فوريًا",0],["إعلان تلفزيوني يصل إلى جمهور واسع",0],["حوافز قصيرة الأجل تشجع على الشراء أو التجربة",1],["«اشترِ اثنين واحصل على الثالث مجانًا»",1],["قسيمة خصم صالحة لأسبوع واحد",1],["بناء صورة إيجابية وعلاقات جيدة مع جماهير المنظمة",2],["بيان صحفي عن مبادرة مجتمعية للشركة",2],["اتصال مباشر وجهًا لوجه بين البائع والعميل",3],["مندوب يشرح الجهاز للعميل ويجيب عن أسئلته",3],["أداة تتيح حوارًا وإقناعًا مباشرًا لكنها مكلفة لكل عميل",3]]},{"b":[["يدعم التكامل","تنسيق الأدوات لتقديم رسالة واحدة متسقة تبدأ من العميل."],["يُضعف التكامل","رسائل متناقضة بين الأدوات، أو بين وعد العلامة وتجربة العميل."]],"c":[["الإعلان والعروض والموقع تقول الرسالة نفسها",0],["التخطيط يبدأ من العميل وحاجاته لا من المنتج",0],["العلامة تتحدث «بصوت واحد» في كل الوسائل",0],["سلوك الموظف يتفق مع وعد العلامة",0],["الإعلان يعد بخدمة سريعة، والعميل يجد إجراءات طويلة",1],["كل أداة تُدار في قسم مستقل مع وكالة مختلفة دون تنسيق",1],["الإعلان يقول شيئًا والعروض الترويجية تقول شيئًا آخر",1],["إعلان يعد بالفخامة، والمكان غير نظيف",1]]}]},{"n":4,"t":"العلامة التجارية","s":[{"b":[["الحضور في الذهن","قاعدة هرم Keller: هل أعرفها؟ أن يتذكرها العميل بسهولة."],["المعنى","الأداء والصورة: ماذا تقدّم من جودة؟ وإلامَ ترمز ومن يستخدمها؟"],["الاستجابة","الأحكام والمشاعر: هل هي جيدة وموثوقة؟ وهل تسعدني وتطمئنني؟"],["التعلّق","قمة الهرم: الولاء والانتماء والمشاركة."]],"c":[["«أول اسم يخطر في بالي حين أفكر في القهوة»",0],["«أتذكرها بسهولة في مواقف شراء كثيرة»",0],["«ماذا تقدّم من جودة وفائدة وخدمة؟»",1],["«إلامَ ترمز؟ ومن الذي يستخدمها؟»",1],["الصورة التي ترسمها العلامة لمن يستخدمها",1],["«هل هي جيدة وموثوقة؟»",2],["«أشعر بالاطمئنان حين أختارها»",2],["«أنا مرتبط بها، ولا أستبدلها»",3],["«أنضم إلى مجتمع محبيها وأشارك في فعالياتها»",3]]},{"b":[["الولاء","تمسّك العميل بالعلامة وتكرار شرائها."],["الوعي","قدرة العميل على التعرف على العلامة وتذكّرها."],["الجودة المُدرَكة","الجودة كما يراها العميل لا كما تقيسها المختبرات."],["ارتباطات العلامة","الأفكار والصور التي تخطر مع اسم العلامة."]],"c":[["عميل يكرر الشراء من العلامة نفسها ولا يتحول عنها",0],["عميل يرفض البديل الأرخص لأنه متمسك بالعلامة",0],["القدرة على التعرف على العلامة وتذكرها",1],["يتعرف الناس على شعارها من بعيد",1],["الجودة كما يراها العميل لا كما تقيسها المختبرات",2],["«أظن أنها أعلى جودة من غيرها»",2],["الأفكار والصور التي تخطر مع اسم العلامة",3],["اسمها يذكّرني بالضيافة والكرم",3]]},{"b":[["الصدق","بعد في شخصية العلامة عند J. Aaker: أمينة وواقعية وقريبة من الناس."],["الحماس","جريئة وحيوية ومبتكرة وتواكب الجديد."],["الكفاءة","موثوقة وذكية وناجحة."],["الفخامة","راقية وساحرة وأنيقة."]],"c":[["علامة توصف بأنها أمينة وواقعية وصادقة",0],["علامة عائلية بسيطة قريبة من الناس",0],["علامة جريئة مفعمة بالحيوية تواكب كل جديد",1],["علامة شبابية مبتكرة مليئة بالخيال",1],["علامة يُعتمد عليها وذكية وناجحة",2],["علامة تقنية موثوقة في عملها",2],["علامة راقية ساحرة",3],["علامة أنيقة توحي بالرقي",3]]},{"b":[["يظهر للناس","في منشور هوية Kapferer: الشكل والعلاقة وصورة المستخدم."],["في داخل العلامة","الشخصية والثقافة والصورة الذاتية."]],"c":[["الشكل",0],["العلاقة",0],["صورة المستخدم",0],["الشخصية",1],["الثقافة",1],["الصورة الذاتية",1]]}]},{"n":5,"t":"طبيعة الاتصال التجاري","s":[{"b":[["المسار المركزي","دافع وقدرة على التفكير، فيفحص الشخص الحجج وجودتها، وتغيّر الموقف أكثر ثباتًا."],["المسار الطرفي","دافع أو قدرة منخفضان، فيتأثر بإشارات جانبية كجاذبية المتحدث أو شهرته أو الموسيقى."]],"c":[["مقارنة مفصلة بين مواصفات حاسبين قبل شراء أحدهما",0],["طالب يقرأ شروط التمويل بندًا بندًا",0],["الشخص لديه دافع للتفكير وقدرة عليه",0],["تغيّر في الموقف أكثر ثباتًا ومقاومة للرسائل المضادة",0],["منتج مهم ومكلف كالسيارة: الأفضل تقديم حجج قوية",0],["مشهور يحمل المنتج مع موسيقى جذابة",1],["شراء علكة عند المحاسب لأن غلافها جميل",1],["الدافع أو القدرة منخفضان",1],["التأثر بجمال الصورة لا بالحجة",1],["منتج بسيط منخفض السعر: الإشارات الجانبية تؤدي دورًا أكبر",1],["شخص يمر على الإعلان وهو مستعجل فيكتفي بالانطباع العام",1]]},{"b":[["B2C للمستهلكين","أعداد كبيرة من الأفراد، وقرار سريع قد يكون عاطفيًا، وإعلان جماهيري، ورسالة تجمع المعلومة والعاطفة."],["B2B للمنظمات","مشترون أقل وصفقات أكبر، وقرار تشارك فيه أطراف عدة، وبيع شخصي ومعارض، ورسالة عن الأداء والتكلفة والعائد."]],"c":[["أعداد كبيرة من المشترين الأفراد",0],["قرار يتخذه الفرد أو الأسرة، وقد يكون سريعًا وعاطفيًا",0],["الإعلان الجماهيري وتنشيط المبيعات ووسائل التواصل",0],["رسالة تجمع بين المعلومة والعاطفة",0],["مطعم يروّج لوجبة جديدة للعائلات",0],["عدد أقل من المشترين وصفقات أكبر",1],["قرار تشارك فيه عدة أطراف ويعتمد على المعايير الفنية",1],["البيع الشخصي والمعارض والمحتوى المتخصص",1],["رسالة تركز على الأداء والتكلفة والعائد",1],["شركة تبيع أجهزة طبية للمستشفيات",1]]},{"b":[["أحادي الاتجاه","ترسل المنظمة رسالتها دون أن تنتظر ردًا مباشرًا."],["ثنائي الاتجاه","تتبادل المنظمة والجمهور الرسائل، فتستمع المنظمة وتعدّل سلوكها."]],"c":[["إعلان تلفزيوني تقليدي لا ينتظر ردًا",0],["لوحة طرق تحمل رسالة العلامة",0],["المنظمة تستمع للجمهور وتعدّل سلوكها بناءً على ما تسمع",1],["العلامة ترد على تعليقات العملاء وتأخذ بمقترحاتهم",1],["النموذج المتوازن الذي يهدف إلى التفاهم المتبادل",1]]},{"b":[["يبني الثقة","الثقة والالتزام أساس العلاقة: معلومات صادقة، ووفاء بالوعود، واستماع للشكاوى."],["يهدم الثقة","الادعاء دون دليل والسلوك الانتهازي يهدمان العلاقة مع العميل."]],"c":[["الوفاء بالوعود",0],["معلومات صادقة في وقتها",0],["الاستماع إلى الشكاوى",0],["إعلان بعبارة مطلقة «الأفضل في المملكة» دون دليل",1],["سلوك انتهازي يستغل حاجة العميل",1]]}]},{"n":6,"t":"الاستراتيجية الاتصالية","s":[{"b":[["استراتيجية الدفع","توجّه الجهود، خاصة البيع الشخصي والعروض التجارية، إلى الوسطاء كتجار الجملة والتجزئة."],["استراتيجية الجذب","توجّه الإعلان والعروض إلى المستهلك النهائي، فيطلب المنتج ويضطر الوسطاء إلى توفيره."]],"c":[["مندوبو الشركة يزورون تجار الجملة بعرض خاص",0],["عروض تجارية لتجار التجزئة لتوفير المنتج",0],["البيع الشخصي موجّه إلى الموزعين",0],["حوافز للبقالات لعرض المنتج وترويجه",0],["تناسب غالبًا الفئات ذات الولاء المنخفض التي يُختار فيها المنتج داخل المتجر",0],["حملة إعلانية تجعل المستهلك يطلب المنتج من البقالة باسمه",1],["عروض ترويجية تصل إلى المستهلك النهائي مباشرة",1],["المتاجر توفر المنتج لأن الزبائن يكثرون السؤال عنه",1],["إعلان واسع يبني الطلب لدى المستهلك قبل أن يصل إلى المتجر",1],["تناسب غالبًا الفئات ذات الولاء والاندماج المرتفعين",1]]},{"b":[["إدراك المشكلة","يشعر المستهلك بفجوة بين وضعه الحالي والوضع الذي يرغب فيه."],["البحث عن المعلومات","داخلي من الذاكرة والتجارب، أو خارجي من الأصدقاء والإعلانات والإنترنت."],["تقييم البدائل","يقارن بين العلامات وفق معايير كالسعر والجودة والسمعة."],["ما بعد الشراء","يقيّم تجربته فيرضى أو لا يرضى، وقد يعاني من التنافر المعرفي."]],"c":[["تعطل هاتفه فشعر بحاجته إلى هاتف جديد",0],["فجوة بين الوضع الحالي والوضع المرغوب",0],["إعلان يثير الإحساس بالحاجة",0],["يسأل أصدقاءه ويقرأ المراجعات على الإنترنت",1],["يرجع إلى تجاربه السابقة مع العلامات (بحث داخلي)",1],["يقارن ثلاث علامات في السعر والجودة والسمعة",2],["يقلق بعد الشراء: هل كان قراره صحيحًا؟",3],["رسالة متابعة تطمئن العميل بعد الشراء",3],["يقيّم تجربته فيشعر بالرضا أو عدمه",3]]},{"b":[["جاذبية عقلانية","تخاطب المصلحة الذاتية بفوائد عملية كالجودة والاقتصاد في السعر والأداء."],["جاذبية عاطفية","تثير مشاعر إيجابية أو سلبية كالفرح والفخر والحب أو الخوف."]],"c":[["«يوفر 30% من استهلاك الكهرباء»",0],["عرض الجودة والأداء والاقتصاد في السعر",0],["مقارنة عملية للمواصفات",0],["«يدوم ضعف المدة بالسعر نفسه»",0],["مشهد يثير الفخر بالإنجاز",1],["رسالة تثير الفرح والحب العائلي",1],["رسالة تثير الخوف من عواقب الإهمال",1],["أجواء دافئة لاجتماع العائلة حول المائدة",1]]},{"b":[["منخفض · معلوماتي","شبكة روسيتر وبيرسي: رسالة بسيطة تعرض فائدة واحدة بوضوح."],["منخفض · تحويلي","رسالة تركز على المتعة والإحساس الإيجابي."],["مرتفع · معلوماتي","رسالة مفصلة تقدم معلومات وحججًا مقنعة."],["مرتفع · تحويلي","رسالة تبني صورة عاطفية يتماهى معها الجمهور."]],"c":[["منظفات المنزل",0],["الوجبات الخفيفة",1],["التأمين",2],["السيارات الفاخرة",3]]}]},{"n":7,"t":"موازنة الاتصال التسويقي","s":[{"b":[["المقدرة","تنفق المنظمة ما تستطيع تحمله بعد تغطية التكاليف الأخرى."],["نسبة من المبيعات","تخصص نسبة ثابتة من المبيعات، فتجعل المبيعات سببًا للاتصال لا نتيجة له."],["التكافؤ التنافسي","تنفق المنظمة بمستوى قريب من إنفاق منافسيها."],["الهدف والمهمة","تحدد الأهداف ثم تحسب تكلفة المهام اللازمة لبلوغها، وهي الأكثر منطقية."]],"c":[["«ننفق ما يتبقى بعد تغطية كل التكاليف الأخرى»",0],["«الموازنة هذا العام بقدر السيولة المتاحة»",0],["سهلة ولا ترهق السيولة، لكنها تجعل الموازنة غير مستقرة",0],["«نخصص 5% من مبيعات العام الماضي»",1],["«انخفضت المبيعات، فانخفضت الموازنة تلقائيًا»",1],["تقلب العلاقة المنطقية بين الاتصال والمبيعات",1],["«ننفق مثل أكبر منافس لنا»",2],["«نجاري إنفاق العلامات الأخرى في الفئة»",2],["تقلل احتمال حروب الإنفاق الترويجي",2],["تفترض أن المنافسين يعرفون الحجم الأمثل للإنفاق",2],["«نريد رفع الوعي إلى 40%، فما تكلفة المهام اللازمة؟»",3],["الطريقة التي تربط الإنفاق بالنتائج المطلوبة",3],["تتطلب جهدًا وخبرة في تقدير المهام وتكلفتها",3]]},{"b":[["وكالة كاملة الخدمات","تقدم التخطيط والبحث والإبداع والإنتاج وتخطيط الوسائل وشراءها معًا."],["وكالة متخصصة","مثل الوكالة الإبداعية الصغيرة، أو وكالة شراء الوسائل التي تتفاوض على المساحات والأوقات."],["وكالة رقمية","تتخصص في المواقع والإعلان عبر الإنترنت ووسائل التواصل."],["مؤسسة إعلامية","قناة أو إذاعة أو صحيفة أو منصة تبيع للمعلنين المساحة أو الوقت."]],"c":[["تتولى التخطيط والبحث والإبداع والإنتاج وشراء الوسائل معًا",0],["خيار يسهّل التنسيق لأن جهة واحدة تتولى معظم المهام",0],["وكالة صغيرة تركز على الأفكار والتنفيذ الإبداعي",1],["جهة تتفاوض على شراء المساحات والأوقات الإعلانية",1],["وكالة تتخصص في المواقع والإعلان عبر الإنترنت ووسائل التواصل",2],["قناة تلفزيونية تبيع للمعلنين وقتًا إعلانيًا",3],["صحيفة تبيع مساحة إعلانية للوصول إلى قرائها",3],["منصة رقمية تبيع للمعلنين الوصول إلى جمهورها",3]]},{"b":[["شركة بحوث","تساعد في فهم الجمهور، واختبار الرسائل قبل نشرها، وقياس فاعلية الحملات بعدها."],["وكالة علاقات عامة","تساعد المنظمة في إدارة سمعتها وعلاقاتها بجماهيرها ومنها وسائل الإعلام."],["شركة إنتاج","تنفذ الإعلانات المرئية والمسموعة والمطبوعة وفق التصور الإبداعي للوكالة."]],"c":[["تختبر الرسائل قبل نشرها",0],["تقيس فاعلية الحملة بعد تنفيذها",0],["تساعد في فهم الجمهور",0],["تساعد المنظمة في إدارة سمعتها",1],["تدير علاقة المنظمة بوسائل الإعلام",1],["تصوّر الإعلان المرئي وفق التصور الإبداعي للوكالة",2],["تنفذ الإعلان المسموع والمطبوع",2]]},{"b":[["حصة الصوت","نسبة إنفاق العلامة على الإعلان من إجمالي إنفاق العلامات في الفئة."],["حصة السوق","نسبة مبيعات العلامة من إجمالي مبيعات الفئة."]],"c":[["نسبة إنفاق العلامة على الإعلان من إجمالي إنفاق الفئة",0],["أنفقت العلامة 10 ملايين من 50 مليونًا في الفئة، فالنسبة 20%",0],["نسبة مبيعات العلامة من إجمالي مبيعات الفئة",1]]}]},{"n":8,"t":"مزيج الاتصال وعوائقه","s":[{"b":[["الإدراك الانتقائي","ينتبه المستهلك لجزء من الرسائل ويفسرها بما يتفق مع معتقداته واهتماماته."],["الازدحام الإعلاني","كثرة الإعلانات في الوسيلة الواحدة تقلل فرصة تمييز أي رسالة وتذكرها."],["الاختلاف الثقافي","قد يُفهم الرمز أو اللون أو الدعابة بطريقة مختلفة، وقد تُفقد الترجمة الحرفية المعنى."],["ضعف التنسيق","تعمل الإدارات والوكالات منفصلة فتتعارض الرسائل ويضعف التكامل."]],"c":[["مشجع يتذكر الإعلانات التي توافق اهتمامه فقط",0],["مستهلك يفسّر الرسالة بما يوافق قناعاته المسبقة",0],["ينتبه المستهلك إلى جزء من الرسالة فقط",0],["عشرون إعلانًا متتاليًا في فاصل واحد",1],["صفحة مليئة بالإعلانات فلا يتميز أحدها",1],["كثرة الإعلانات في الوسيلة الواحدة",1],["ترجمة حرفية لشعار تُفقده معناه",2],["لون له دلالة مختلفة في بلد آخر",2],["دعابة تُفهم بطريقة مختلفة بين ثقافة وأخرى",2],["قسم المبيعات يعلن خصمًا يناقض رسالة الفخامة التي تنشرها الوكالة",3],["كل إدارة تصمم رسالتها وحدها فتتعارض الرسائل",3],["غياب جهة مسؤولة عن تنسيق الرسائل",3]]},{"b":[["الوعي","في مرحلة بناء الوعي: الإعلان والعلاقات العامة أكثر تأثيرًا."],["الفهم","في مرحلة الفهم: للإعلان والبيع الشخصي دور مهم."],["الاقتناع والطلب","في مرحلتي الاقتناع والطلب: يزداد دور البيع الشخصي."],["إعادة الطلب","تتأثر بالبيع الشخصي وترويج المبيعات، وبالإعلان التذكيري بدرجة أقل."]],"c":[["الإعلان والعلاقات العامة أكثر الأدوات تأثيرًا هنا",0],["الجمهور لم يسمع بالعلامة بعد",0],["يؤدي الإعلان والبيع الشخصي دورًا مهمًا هنا",1],["الجمهور يعرف الاسم لكنه لا يفهم ما يقدمه المنتج",1],["يزداد دور البيع الشخصي هنا",2],["العميل قريب جدًا من قرار الشراء ويحتاج إلى إقناع مباشر",2],["يتأثر بالبيع الشخصي وترويج المبيعات والإعلان التذكيري",3],["عميل اشترى من قبل ونريده أن يشتري مرة أخرى",3]]},{"b":[["نوع المنتج والسوق","السلع الاستهلاكية تعتمد أكثر على الإعلان وترويج المبيعات، وأسواق المنظمات على البيع الشخصي."],["الدفع أو الجذب","الدفع يميل إلى البيع الشخصي والترويج للوسطاء، والجذب يميل إلى الإعلان للمستهلك."],["الموازنة المتاحة","الموارد المالية تحدد الأدوات الممكنة."],["حجم المنظمة ومكانتها","العلامات القائدة تستفيد من الإعلان أكثر مما تستفيد من ترويج المبيعات."]],"c":[["الأسواق بين المنظمات تعتمد أكثر على البيع الشخصي",0],["أسواق السلع الاستهلاكية تعتمد أكثر على الإعلان",0],["الميل إلى البيع الشخصي والترويج الموجّه للوسطاء",1],["الميل إلى الإعلان الموجّه للمستهلك النهائي",1],["حملة تلفزيونية واسعة لا تقدر عليها كل المنظمات",2],["الموارد المالية تحدد الأدوات الممكنة",2],["العلامات القائدة تستفيد من الإعلان أكثر من ترويج المبيعات",3],["علامة صغيرة ناشئة مقارنة بالعلامة الأولى في السوق",3]]},{"b":[["الترميز وفك الترميز","الاختلافات الثقافية تؤثر في تحويل الفكرة إلى رموز وفي تفسيرها."],["القناة","الازدحام والتشويش يؤثران في القناة."],["المستقبل","الإدراك الانتقائي يقع لدى المستقبل نفسه."]],"c":[["الاختلافات الثقافية",0],["الازدحام الإعلاني",1],["التشويش في الوسيلة",1],["الإدراك الانتقائي",2]]}]},{"n":9,"t":"الإعلان","s":[{"b":[["إعلان تجزئة","يقوم به تجار التجزئة لجذب العملاء إلى متاجرهم."],["استجابة مباشرة","يطلب من الجمهور تصرفًا فوريًا، كالاتصال أو الشراء عبر الإنترنت."],["إعلان مؤسسي","يبني صورة المنظمة نفسها لا منتجًا بعينه."],["خدمة عامة","يتناول قضايا اجتماعية كالصحة والسلامة المرورية."]],"c":[["سوق غذائي يعلن عروض نهاية الأسبوع في فروعه",0],["محل عطور يدعو أهل الحي إلى زيارة متجره",0],["«اطلب الآن عبر الرابط واحصل عليه غدًا»",1],["«اتصل خلال ساعة لتحصل على العرض»",1],["رسالة فيها رابط للشراء الفوري",1],["شركة تعرض تاريخها وقيمها دون ذكر أي منتج",2],["إعلان يبني سمعة المنظمة ككل",2],["حملة تدعو إلى ربط حزام الأمان",3],["حملة توعية بالفحص الصحي المبكر",3],["حملة عن السلامة المرورية",3]]},{"b":[["إعلان وطني","يقوم به المصنّعون للترويج لعلاماتهم على نطاق واسع."],["إعلان بين المنظمات","يستهدف منظمات تشتري المنتجات لاستخدامها في أعمالها."]],"c":[["مصنّع يروّج لعلامته على نطاق واسع",0],["مصنّع عصائر يعلن عن علامته في أنحاء المملكة",0],["إعلان يستهدف منظمات تشتري المنتج لاستخدامه في أعمالها",1],["إعلان عن آلات تعبئة موجّه إلى المصانع",1]]},{"b":[["إعلان إخباري","يُستخدم بكثرة عند تقديم فئة منتج جديدة."],["إعلان إقناعي","يزداد أهمية مع اشتداد المنافسة، ومنه الإعلان المقارن."],["إعلان تذكيري","يناسب المنتجات في مرحلة النضج."]],"c":[["عند تقديم فئة منتج جديدة",0],["تعريف الجمهور بالعلامات الجديدة ومزاياها واستخداماتها",0],["إعلان يقارن العلامة بعلامة منافسة",1],["يزداد أهمية مع اشتداد المنافسة",1],["منتج في مرحلة النضج",2],["إبقاء العلامة حاضرة في ذهن المستهلك",2]]},{"b":[["الوصول","عدد الأشخاص أو نسبتهم ممن تعرضوا للإعلان مرة واحدة على الأقل."],["التكرار","متوسط عدد مرات تعرض الفرد للإعلان خلال المدة نفسها."],["نقاط التقدير GRPs","الوصول مضروبًا في التكرار."]],"c":[["عدد الأشخاص الذين تعرضوا للإعلان مرة واحدة على الأقل",0],["تحتاج المنتجات الجديدة عادة إلى قدر واسع منه",0],["متوسط عدد مرات تعرض الفرد للإعلان",1],["تحتاج الرسائل المعقدة عادة إلى قدر أعلى منه",1],["الوصول مضروبًا في التكرار",2],["حملة وصلت إلى 40% من الجمهور بتكرار 3 مرات، فالناتج 120",2]]},{"b":[["شريحة من الحياة","أشخاص عاديون يستخدمون المنتج في موقف يومي."],["الشهادة","على لسان مستخدم أو شخصية موثوقة."],["العرض العملي","يبيّن كيف يعمل المنتج، ويخدم الرسائل العقلانية غالبًا."],["نمط الحياة","يربط المنتج بأسلوب حياة، ويخدم الرسائل العاطفية."]],"c":[["أشخاص عاديون يستخدمون المنتج في موقف يومي",0],["مستخدم يتحدث عن تجربته مع المنتج",1],["شخصية موثوقة تشهد للمنتج",1],["إعلان يبيّن كيف يزيل المنظف البقعة أمامك",2],["أسلوب يخدم الرسائل العقلانية غالبًا",2],["إعلان يربط المنتج بأسلوب حياة يطمح إليه الجمهور",3]]}]},{"n":10,"t":"البيع الشخصي","s":[{"b":[["قبل اللقاء","البحث عن العملاء ثم الإعداد المسبق لمعرفة احتياجات العميل وأسلوب الشراء لديه."],["أثناء اللقاء","الاقتراب والعرض، ثم معالجة الاعتراضات وإتمام البيع."],["بعد البيع","المتابعة: التأكد من التسليم والتركيب ورضا العميل تمهيدًا لتكرار الشراء."]],"c":[["تحديد الشركات التي تحتاج المنتج وتملك سلطة القرار",0],["دراسة أسلوب الشراء لدى العميل قبل الزيارة",0],["البحث عن العملاء المحتملين",0],["بدء اللقاء بشكل لائق",1],["ربط خصائص المنتج بفوائد تحل مشكلة العميل",1],["العميل يقول «السعر مرتفع» فيفهم المندوب سبب التردد ويرد عليه",1],["طلب القرار في الوقت المناسب",1],["اتصال بعد التسليم للتأكد من التركيب",2],["التأكد من رضا العميل تمهيدًا لتكرار الشراء",2],["المتابعة",2]]},{"b":[["الإعلام","تعريف العميل بالمنتج وخصائصه وطريقة استخدامه."],["الإقناع","معالجة تردد العميل وبيان القيمة التي سيحصل عليها."],["بناء العلاقة","المحافظة على العميل وتطوير التعامل معه على المدى الطويل."],["جمع المعلومات","نقل آراء العملاء وتحركات المنافسين إلى الإدارة."]],"c":[["تعريف العميل بالمنتج وخصائصه",0],["مندوب يشرح طريقة تشغيل الجهاز",0],["معالجة تردد العميل وبيان القيمة",1],["مندوب يبيّن للعميل المتردد ما سيوفره له المنتج",1],["المحافظة على العميل وتطوير التعامل معه",2],["زيارة دورية لعميل قديم لتطوير التعامل",2],["نقل آراء العملاء وتحركات المنافسين إلى الإدارة",3],["مندوب يخبر إدارته أن منافسًا خفّض أسعاره",3]]},{"b":[["ميزة","المرونة، والتغذية الراجعة الفورية، والقدرة على إتمام البيع وبناء علاقة شخصية."],["عيب","تكلفة مرتفعة للعميل الواحد، ومحدودية الانتشار، وصعوبة توحيد الرسالة."]],"c":[["تُكيَّف الرسالة لكل عميل بحسب أسئلته",0],["البائع يعرف مباشرة مدى اقتناع العميل",0],["القدرة على إتمام البيع وبناء علاقة شخصية طويلة",0],["ارتفاع تكلفة الوصول إلى العميل الواحد مقارنة بالإعلان",1],["محدودية عدد العملاء الذين يمكن الوصول إليهم في وقت معين",1],["صعوبة توحيد الرسالة لأن كل بائع يقدمها بطريقته",1]]},{"b":[["البيع الشخصي أهم","كلما كان المنتج أعقد وأعلى سعرًا وعدد العملاء أقل زادت أهمية البيع الشخصي."],["الإعلان والتنشيط أهم","كلما كان المنتج أبسط والعملاء أكثر انتشارًا زادت أهمية الإعلان وتنشيط المبيعات."]],"c":[["منتج معقد مرتفع السعر وعدد عملاء قليل",0],["بيع أنظمة تقنية للمستشفيات",0],["سوق بين المنظمات يحتاج إلى شرح وتفاوض",0],["منتج بسيط وعملاء كثيرون منتشرون",1],["بيع مشروب في البقالات",1]]},{"b":[["يبني الثقة","التواصل الجيد والقيم المشتركة وتجنب السلوك الانتهازي تبني الثقة."],["يهدم الثقة","السلوك الانتهازي يهدم الثقة والالتزام."]],"c":[["التواصل الجيد مع العميل",0],["القيم المشتركة بين البائع والعميل",0],["السلوك الانتهازي",1]]}]},{"n":11,"t":"تنشيط المبيعات","s":[{"b":[["موجّه للمستهلك","يستهدف المشتري النهائي، مثل القسائم والعينات والمسابقات، ويسحب الطلب نحو المنتج."],["موجّه للتجار","يستهدف تجار الجملة والتجزئة، مثل خصومات الكمية ومخصصات العرض، ويدفع المنتج عبر القناة."]],"c":[["قسائم خصم توزّع على المتسوقين",0],["عينات مجانية من عصير جديد في المجمع",0],["مسابقة على حساب العلامة",0],["برنامج نقاط ولاء للعملاء",0],["عرض سعري مؤقت للمتسوق على الرف",0],["خصومات الكمية لتجار الجملة",1],["مخصصات عرض للمنتج في الرفوف الأمامية",1],["حوافز لتجار التجزئة لتخزين كمية أكبر",1],["دعم البقالات التي تعرض المنتج عند المدخل",1],["مخصصات شراء تخفض سعر الوحدة لفترة محددة",1],["معرض تجاري يلتقي فيه المصنعون بالموزعين",1]]},{"b":[["القسائم","شهادات تمنح حاملها تخفيضًا عند شراء منتج محدد."],["العينات","كمية صغيرة من المنتج تُقدَّم مجانًا لدفع المستهلك إلى التجربة."],["المسابقات والسحوبات","فرصة للفوز بجوائز بالمهارة أو بالحظ."],["برامج الولاء","مكافآت تزداد مع تكرار الشراء."]],"c":[["شهادة تمنح حاملها تخفيضًا عند شراء منتج محدد",0],["جذب المستهلك الحساس للسعر وتشجيع التجربة",0],["كمية صغيرة من المنتج تُقدَّم مجانًا",1],["فعالة في تقديم منتج جديد لأن المستهلك يجربه دون مخاطرة",1],["فرصة للفوز بجوائز بالمهارة أو بالحظ",2],["زيادة الاهتمام والتفاعل مع العلامة",2],["تكافئ الاستمرار لا الشراء مرة واحدة",3],["نقاط يجمعها العميل ويستبدلها لاحقًا",3]]},{"b":[["عرض نقدي (خصم)","يقدم منافع نفعية، فيناسب المنتجات النفعية كمواد التنظيف."],["عرض غير نقدي (هدية أو مسابقة)","يقدم منافع متعية، فيناسب المنتجات المتعية كالحلويات والعطور."]],"c":[["منظف أطباق",0],["مواد التنظيف",0],["منتج يبحث مشتريه عن التوفير والكفاءة",0],["خصم مباشر على السعر",0],["شوكولاتة فاخرة",1],["العطور",1],["منتج يبحث مشتريه عن المتعة والتجربة",1],["هدية مع الشراء",1],["مسابقة",1]]},{"b":[["تحول العلامة","انتقال مؤقت للمستهلك من علامة منافسة بسبب العرض."],["التخزين","شراء كمية أكبر من المعتاد أثناء العرض ثم التوقف بعده."],["تسريع الشراء","تقديم موعد شراء كان سيحدث في كل الأحوال."]],"c":[["انتقال مؤقت من علامة منافسة بسبب العرض",0],["شراء كمية أكبر ثم التوقف عن الشراء بعد العرض",1],["يملأ مخزنه بعلب المنظف أثناء العرض",1],["تقديم موعد شراء كان سيحدث في كل الأحوال",2]]}]},{"n":12,"t":"العلاقات العامة","s":[{"b":[["المنظمة ضحية","مثل الشائعات أو الكوارث الطبيعية، والمسؤولية المنسوبة ضعيفة."],["أزمة عرضية","مثل عطل فني غير مقصود، والمسؤولية المنسوبة متوسطة."],["يمكن منعها","مثل الإهمال أو مخالفة الأنظمة، والمسؤولية المنسوبة عالية."]],"c":[["شائعة كاذبة عن منتج الشركة",0],["عاصفة رملية أتلفت مستودع الشركة",0],["عطل فني غير مقصود في نظام الحجز",1],["خلل مفاجئ في آلة التعبئة",1],["إهمال أدى إلى تلف منتج",2],["مخالفة الأنظمة الصحية",2],["أزمة مسؤوليتها المنسوبة عالية",2]]},{"b":[["الإنكار","نفي وقوع الفعل أو نفي مسؤولية المنظمة عنه."],["التهرب من المسؤولية","مثل القول إن الحدث كان حادثًا غير مقصود."],["تخفيف الإساءة","مثل التذكير بإنجازات المنظمة أو التقليل من حجم الضرر."]],"c":[["«لم يحدث شيء من هذا»",0],["«الشركة ليست مسؤولة عما حدث»",0],["«كان حادثًا غير مقصود»",1],["«نذكّركم بخدمتنا لكم أربعين عامًا»",2],["التقليل من حجم الضرر",2]]},{"b":[["الإجراء التصحيحي","إصلاح الضرر ومنع تكراره."],["الاعتراف والاعتذار","الإقرار بالخطأ وطلب الصفح."]],"c":[["«أصلحنا الخلل ووضعنا إجراءات تمنع تكراره»",0],["سحب المنتج المعيب وإصلاح الضرر",0],["«نعتذر، أخطأنا ونطلب منكم الصفح»",1],["الإقرار بالخطأ علنًا",1]]},{"b":[["النشر الإعلامي","تغطية إعلامية غير مدفوعة لأخبار المنظمة، ولا تتحكم المنظمة في ما يُنشر."],["الفعاليات","مناسبات كإطلاق المنتجات والمعارض لجذب الجمهور والإعلام."],["الرعاية","دعم مالي أو عيني لنشاط رياضي أو ثقافي مقابل ربط اسم العلامة به."],["المسؤولية الاجتماعية","مبادرات تخدم المجتمع والبيئة وتعكس قيم المنظمة."]],"c":[["بيان صحفي عن افتتاح مصنع جديد",0],["تغطية غير مدفوعة لا تتحكم المنظمة في ما يُنشر منها",0],["حفل إطلاق منتج جديد",1],["معرض تنظمه الشركة لجذب الجمهور والإعلام",1],["دعم بطولة رياضية مقابل ربط اسم العلامة بها",2],["دعم مهرجان ثقافي مقابل ظهور اسم العلامة",2],["مبادرة تخدم البيئة وتعكس قيم المنظمة",3],["مبادرة تخدم المجتمع وتعكس قيم المنظمة",3]]},{"b":[["الإعلان","مساحة مدفوعة تتحكم المنظمة في محتواها وتوقيتها."],["العلاقات العامة","تعمل غالبًا عبر وسطاء كالصحفيين، وتهتم بجماهير متعددة، ومصداقيتها أعلى."]],"c":[["مساحة مدفوعة تتحكم المنظمة في محتواها وتوقيتها",0],["تعمل غالبًا عبر وسطاء كالصحفيين",1],["تهتم بجماهير متعددة: الموظفين والمستثمرين والمجتمع",1],["مصداقية أعلى لأن الرسالة تأتي عبر طرف ثالث",1]]},{"b":[["استجابة أخف","كلما قلّت المسؤولية المنسوبة كفت استجابة أخف تبدأ بالمعلومات التي تحمي الجمهور."],["استجابة أقوى","كلما زادت المسؤولية المنسوبة احتاجت المنظمة إلى الاعتذار والتعويض."]],"c":[["مسؤولية منسوبة ضعيفة",0],["مسؤولية منسوبة عالية",1],["تاريخ من الأزمات السابقة وسوء السمعة",1]]}]},{"n":13,"t":"أنشطة الإنترنت","s":[{"b":[["مدفوع","وسائل ندفع ثمنها، كالإعلانات والرعايات."],["مملوك","وسائل نملكها، كالموقع والتطبيق والبريد وحسابات المنظمة."],["مكتسب","يأتي من كلام الناس والأخبار والمشاركات."]],"c":[["إعلان ممول على منصة تواصل",0],["إعلان في محرك البحث يُدفع عند النقر",0],["رعاية فعالية رياضية",0],["إعلان ممول يجلب الزوار إلى الموقع",0],["تطبيق العلامة على الجوال",1],["موقع العلامة الإلكتروني",1],["الحساب الرسمي للمنظمة",1],["رسائل بريد إلكتروني لمشتركين أذنوا بتلقيها",1],["عميلة تنشر تجربتها ويعيد الناس نشرها",2],["خبر صحفي غير مدفوع عن افتتاح الفرع",2],["مراجعات مستقلة يكتبها العملاء",2]]},{"b":[["الموقع الإلكتروني","مركز الحضور الرقمي للعلامة، يقدم المعلومات ويتيح الشراء والتواصل."],["تحسين محركات البحث SEO","تحسين المحتوى والبنية للظهور في النتائج الطبيعية غير المدفوعة."],["إعلانات البحث PPC","إعلانات بجانب نتائج البحث يدفع المعلن عند النقر عليها."],["التسويق عبر الجوال","الوصول إلى العميل عبر هاتفه، مع الاستفادة من موقعه وسياق استخدامه."]],"c":[["مركز الحضور الرقمي للعلامة",0],["يقدم المعلومات ويتيح الشراء والتواصل",0],["تحسين المحتوى والبنية للظهور في النتائج الطبيعية",1],["الظهور في نتائج البحث دون الدفع مقابل كل نقرة",1],["إعلانات بجانب نتائج البحث يُدفع عند النقر عليها",2],["يصل إلى العميل في لحظة بحثه، ويُدفع ثمنه بالنقرة",2],["عرض من مقهى قريب يصل إلى هاتفك بحسب موقعك",3],["التطبيقات والرسائل والمواقع المتوافقة مع الهاتف",3]]},{"b":[["نقطة تملكها العلامة","مثل الموقع والإعلانات والتطبيق."],["نقطة يملكها الشركاء","مثل متاجر التجزئة الإلكترونية التي تبيع المنتج."],["نقطة يملكها العميل","مثل اختياره طريقة الدفع أو الاستخدام."],["نقطة اجتماعية أو خارجية","مثل آراء الآخرين والمراجعات المستقلة."]],"c":[["تطبيق العلامة",0],["إعلانات العلامة",0],["متجر إلكتروني يبيع المنتج",1],["اختيار العميل طريقة الدفع",2],["طريقة استخدام العميل للمنتج",2],["آراء الآخرين",3],["المراجعات المستقلة",3]]},{"b":[["قبل الشراء","المرحلة الأولى في رحلة العميل عند ليمون وفيرهوف."],["الشراء","المرحلة الثانية: إتمام عملية الشراء."],["بعد الشراء","المرحلة الثالثة: الاستخدام والتقييم والتواصل بعد الشراء."]],"c":[["يبحث ويقارن بين العلامات",0],["يرى إعلانًا مدفوعًا يلفت انتباهه",0],["يختار طريقة الدفع ويتم الطلب",1],["يكتب تقييمًا بعد استخدام المنتج",2],["يتواصل مع خدمة العملاء بشأن الاستخدام",2]]}]},{"n":14,"t":"إدارة علاقات الزبائن CRM","s":[{"b":[["البدء","اختيار الزبائن المحتملين ذوي القيمة واكتسابهم، واستعادة الزبائن المنصرفين."],["الصيانة","الاحتفاظ بالزبون وزيادة مشترياته عبر البيع الإضافي والتكميلي."],["الإنهاء","إدارة إنهاء العلاقة مع الزبائن غير المربحين بطريقة منظمة."]],"c":[["اختيار زبائن محتملين ذوي قيمة واكتسابهم",0],["استعادة زبون توقف عن الشراء منذ سنة",0],["حملة لاكتساب زبائن جدد من شريحة مستهدفة",0],["عرض حقيبة على من اشترى حاسبًا (بيع تكميلي)",1],["برنامج يحافظ على الزبون الحالي",1],["اقتراح باقة أعلى على الزبون الحالي",1],["رفع مشتريات الزبون الحالي مع الوقت",1],["إنهاء منظم للعلاقة مع زبائن غير مربحين",2],["مراجعة الحسابات التي تكلّف أكثر مما تدر",2]]},{"b":[["الثقة","اطمئنان أحد الطرفين إلى أمانة الطرف الآخر وموثوقيته."],["الالتزام","رغبة الطرف في استمرار علاقة يراها مهمة، وبذل الجهد للمحافظة عليها."]],"c":[["اطمئنان العميل إلى أمانة المنظمة وموثوقيتها",0],["«أعرف أنهم لن يخدعوني»",0],["رغبة العميل في استمرار العلاقة وبذل الجهد للمحافظة عليها",1],["«سأبقى معهم حتى لو ظهر عرض منافس»",1]]},{"b":[["يبني الثقة والالتزام","القيم المشتركة، والاتصال الجيد، ومنافع العلاقة، وتجنب السلوك الانتهازي."],["يهدم الثقة والالتزام","رسالة مضللة واحدة أو سلوك انتهازي قد يهدم ما بُني في سنوات."]],"c":[["تنبيه مسبق قبل أي رسوم جديدة مع شرح سببها",0],["القيم المشتركة",0],["الاتصال المنتظم والصادق",0],["منافع العلاقة",0],["رسالة مضللة واحدة",1],["السلوك الانتهازي",1],["رسوم مفاجئة دون إشعار",1]]},{"b":[["ممارسة أخلاقية","الشفافية والموافقة وحماية الخصوصية."],["ممارسة مقلقة","استخدام البيانات دون علم الزبون أو موافقته، أو تخصيص يشعره بالمراقبة."]],"c":[["إخبار الزبون بالبيانات التي تُجمع وأخذ موافقته",0],["الشفافية في استخدام البيانات",0],["حماية البيانات الشخصية وسجلات الشراء",0],["استخدام بيانات الزبائن دون علمهم",1],["تخصيص مفرط يجعل الزبون يشعر بالمراقبة",1],["مشاركة بيانات الزبائن دون موافقتهم",1]]},{"b":[["القيمة الدائمة للزبون","القيمة الحالية لتدفق الأرباح المتوقعة من الزبون طوال مدة تعامله."],["انصراف الزبائن","ترك الزبائن للمنظمة؛ وخفضه 5% قد يرفع الأرباح بين 25% و85%."],["نقطة التماس","أي موقف يلتقي فيه الزبون بالعلامة."]],"c":[["القيمة الحالية للأرباح المتوقعة من الزبون طوال تعامله",0],["خفضه 5% قد يرفع الأرباح بين 25% و85%",1],["ينبغي سؤال كل من يقع فيه عن سبب رحيله",1],["زيارة المتجر أو تصفح التطبيق أو الاتصال بخدمة العملاء",2],["أي موقف يلتقي فيه الزبون بالعلامة",2]]}]},{"n":15,"t":"التسويق المباشر","s":[{"b":[["القائمة","من سنخاطب؟ قائمة الأشخاص المستهدفين من مصادر مشروعة."],["العرض","ماذا سنقدم؟ المنتج والسعر وشروط الدفع والحوافز والضمان."],["التصميم الإبداعي","كيف سنقول ذلك؟ النص والصورة والشكل ودعوة واضحة إلى الفعل."]],"c":[["عملاء اشتروا خلال الأشهر الثلاثة الماضية",0],["مشتركون وافقوا على استلام الرسائل",0],["المشتركون الذين انتهى اشتراكهم قبل شهرين",0],["شحن مجاني وضمان سنتين",1],["الدفع بالتقسيط دون رسوم",1],["هدية لأول 100 طلب",1],["«شهر مجاني عند التجديد»",1],["زر واضح: «اطلب الآن»",2],["اختيار العنوان والصورة في الرسالة",2],["شكل الرسالة ونصها",2]]},{"b":[["الحداثة","متى اشترى الزبون آخر مرة؟"],["التكرار","كم مرة اشترى خلال مدة معينة؟"],["القيمة النقدية","كم أنفق؟"]],"c":[["متى اشترى الزبون آخر مرة؟",0],["زبون اشترى أمس",0],["كم مرة اشترى خلال مدة معينة؟",1],["زبون يشتري كل أسبوع",1],["كم أنفق الزبون؟",2],["زبون أنفق 5000 ريال هذا العام",2]]},{"b":[["البريد المباشر","انتقائي وشخصي ومرن في الشكل، لكن تكلفته مرتفعة لكل شخص."],["التسويق الهاتفي","حوار فوري يجيب عن الأسئلة، لكنه قد يزعج المتلقين."],["البريد الإلكتروني","منخفض التكلفة وسريع وقابل للقياس، لكن رسائله تتراكم وتُتجاهل."],["الرسائل النصية","تصل فورًا إلى الهاتف، لكن مساحتها محدودة وحساسيتها للإزعاج عالية."]],"c":[["انتقائي وشخصي ومرن في الشكل، وتكلفته مرتفعة لكل شخص",0],["رسالة مطبوعة تصل إلى منزل الزبون باسمه",0],["حوار فوري يجيب عن أسئلة الزبون",1],["قد يزعج المتلقين وينتهك وقتهم",1],["منخفض التكلفة وسريع وقابل للقياس",2],["تتراكم رسائله فيتجاهلها الناس",2],["تصل فورًا إلى الهاتف المحمول لكن مساحتها محدودة",3]]},{"b":[["قائم على الإذن","الاشتراك الاختياري، وسهولة إلغاء الاشتراك، والشفافية."],["مزعج أو غير أخلاقي","الرسائل غير المطلوبة، والمكالمات المتكررة، والعروض المبهمة الشروط."]],"c":[["الاشتراك الاختياري Opt-in",0],["رابط سهل لإلغاء الاشتراك",0],["شروط العرض واضحة للزبون",0],["رسائل مرسلة دون إذن (Spam)",1],["مكالمات متكررة في أوقات غير مناسبة",1],["عرض مبهم الشروط",1]]},{"b":[["معدل الاستجابة","نسبة من استجابوا من بين من وصلتهم الرسالة."],["تكلفة الطلب","ما أُنفق للحصول على كل طلب."],["اختبار نسختين","إرسال نسختين من الرسالة إلى عينتين ثم تعميم الأفضل أداءً."]],"c":[["نسبة من استجابوا من بين من وصلتهم الرسالة",0],["كم أنفقنا للحصول على كل طلب؟",1],["إرسال نسختين إلى عينتين ثم تعميم الأفضل",2]]}]},{"n":16,"t":"قياس الفاعلية","s":[{"b":[["اختبار قبلي","قبل إطلاق الحملة لتحسين الرسالة وتجنب الأخطاء: اختبار الفكرة، ومجموعات التركيز، وتتبع حركة العين."],["اختبار بعدي","بعد الإطلاق أو في أثنائه لمعرفة ما تحقق: اختبارات التذكر والتعرف ودراسات التتبع."]],"c":[["مجموعات التركيز قبل الإطلاق",0],["اختبار الفكرة",0],["تتبع حركة العين عند مشاهدة الإعلان",0],["يوفر المال بإصلاح الرسالة مبكرًا",0],["عرض الإعلان على عينة قبل بثه لقياس فهمهم له",0],["«ماذا تتذكر من إعلانات الأسبوع الماضي؟»",1],["عرض الإعلان وسؤال الشخص: هل شاهدته؟",1],["قياس الوعي والاتجاهات على فترات منتظمة",1],["يقدّم الدليل على الأثر الفعلي",1]]},{"b":[["أثر اتصالي","التغير في الوعي والمعرفة والاتجاهات ونية الشراء."],["أثر بيعي","التغير في المبيعات والحصة السوقية، وقياسه أصعب."]],"c":[["الوعي بالعلامة",0],["الاتجاه نحو العلامة",0],["نية الشراء",0],["المبيعات",1],["الحصة السوقية",1],["أثر يصعب قياسه لأنه يتأثر بالسعر والمنافسة والتوزيع",1]]},{"b":[["الوصول","عدد أو نسبة الأشخاص المختلفين الذين تعرضوا للرسالة مرة على الأقل."],["التكرار","متوسط عدد مرات تعرض الشخص الواحد للرسالة."],["معدل التحويل","نسبة من قاموا بالفعل المطلوب من بين المتفاعلين."],["العائد على الاستثمار","(العائد − التكلفة) ÷ التكلفة."]],"c":[["عدد الأشخاص المختلفين الذين تعرضوا للرسالة مرة على الأقل",0],["متوسط مرات تعرض الشخص الواحد للرسالة",1],["نسبة من اشتروا من بين المتفاعلين",2],["1000 زائر تفاعلوا، اشترى منهم 50، فالنسبة 5%",2],["(العائد − التكلفة) ÷ التكلفة",3],["حملة كلفت 100 ألف وجلبت 150 ألفًا، فالنتيجة 50%",3]]},{"b":[["التغطية","نسبة الجمهور التي يصل إليها البرنامج."],["الإسهام","الأثر المستقل لكل أداة في الجمهور."],["القاسم المشترك","مدى اتساق المعنى الذي تنقله الأدوات المختلفة."],["التكامل التبادلي","مدى تغطية كل أداة لجوانب لا تغطيها غيرها."]],"c":[["نسبة الجمهور التي يصل إليها البرنامج",0],["الأثر المستقل لكل أداة في الجمهور",1],["مدى اتساق المعنى الذي تنقله الأدوات المختلفة",2],["الأدوات كلها تقول رسالة واحدة",2],["مدى تغطية كل أداة لجوانب لا تغطيها غيرها",3],["أداة تبني الوعي وأخرى تدفع إلى الشراء فتكمل إحداهما الأخرى",3]]},{"b":[["بناء العلامة","يعمل ببطء ويحقق نموًا طويل المدى؛ نحو 60% من الميزانية في المتوسط."],["التنشيط البيعي","يحقق نتائج سريعة قصيرة المدى؛ نحو 40% من الميزانية في المتوسط."]],"c":[["يعمل ببطء ويحقق نموًا طويل المدى",0],["نحو 60% من الميزانية في المتوسط",0],["يحقق نتائج سريعة قصيرة المدى",1],["نحو 40% من الميزانية في المتوسط",1]]}]}];
+const ORD=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر"];
+const STK=["","صانع المعنى","رامي الأهداف","سيّد المزيج","باني العلامة","المُقنِع","المخطِّط","حارس الموازنة","كاسر العوائق","نجم الإعلان","البائع الذكي","ملك العروض","درع الأزمات","المحترف الرقمي","صديق الزبون","قنّاص الاستجابة","المقيِّم الخبير"];
+const GA="أبطال", GB="الاتصال التسويقي", GAME=GA+" "+GB, VER="٩";
+const PER=10, TIME=60, TOTAL=CH.length;
+/* سلّم الألقاب المهنية بحسب مجموع النقاط */
+const LADDER=[[0,"متدرّب"],[8000,"منسّق اتصال"],[18000,"أخصائي اتصال تسويقي"],[30000,"مدير حملات"],[42000,"مدير الاتصال التسويقي"]];
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const app=$("#app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>Number(n).toLocaleString("ar-SA");
+const store={get(k){try{return JSON.parse(localStorage.getItem("farz3:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("farz3:"+k,JSON.stringify(v))}catch(e){}}};
+function newId(){ const a=new Uint8Array(16); try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<16;i++)a[i]=Math.random()*256|0} return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("") }
+
+/* ---------- player state ---------- */
+let P = store.get("player");                      // {id, name, stages:{n:{s:score, a:accuracy%, t:tier}}}
+if(!P||typeof P!=="object"||!P.stages) P={id:newId(),name:"",stages:{}};
+if(!P.id) P.id=newId();
+const total=()=>Object.values(P.stages).reduce((x,v)=>x+(v.s||0),0);
+const doneCount=()=>Object.keys(P.stages).length;
+const nextStage=()=>{for(let n=1;n<=TOTAL;n++) if(!P.stages[n]) return n; return 0};
+const titleOf=s=>{let t=LADDER[0]; for(const l of LADDER) if(s>=l[0]) t=l; return t};
+const nextTitle=s=>LADDER.find(l=>l[0]>s)||null;
+function save(){ store.set("player",P); pushScore(); }
+
+/* ---------- sound: everything is synthesized in the browser, no audio files ---------- */
+let sound=store.get("sound"); sound=sound===null||sound===true?2:sound===false?0:Math.max(0,Math.min(2,sound|0));   // 2 full · 1 effects only · 0 off
+const SND=["الصوت: متوقف","الصوت: بلا موسيقى","الصوت: كامل"];
+let ac=null, out=null, nbuf=null;
+function audio(){ if(!sound) return null;
+  try{ if(!ac){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C();
+      const comp=ac.createDynamicsCompressor(); out=ac.createGain(); out.gain.value=.85; out.connect(comp); comp.connect(ac.destination);
+      nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=nbuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1 }
+    if(ac.state==="suspended") ac.resume(); return ac }catch(e){ return null } }
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,at,d,o){ const c=audio(); if(!c) return; o=o||{}; try{
+  const t=c.currentTime+Math.max(0,at||0), os=c.createOscillator(), g=c.createGain();
+  os.type=o.type||"triangle"; os.frequency.setValueAtTime(hz(m),t); if(o.to) os.frequency.exponentialRampToValueAtTime(hz(o.to),t+d);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(o.vol||.14,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  os.connect(g); g.connect(out); os.start(t); os.stop(t+d+.03) }catch(e){} }
+function hiss(at,d,o){ const c=audio(); if(!c) return; o=o||{}; try{
+  const t=c.currentTime+Math.max(0,at||0), s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+  s.buffer=nbuf; s.loop=true; f.type=o.type||"highpass"; f.frequency.setValueAtTime(o.f||6000,t); if(o.to) f.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(o.vol||.06,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f); f.connect(g); g.connect(out); s.start(t,Math.random()*.8); s.stop(t+d+.03) }catch(e){} }
+const run=(notes,gap,d,o,at)=>notes.forEach((m,i)=>tone(m,(at||0)+i*gap,d,o));
+const chord=(notes,at,d,vol)=>notes.forEach(m=>{ tone(m,at,d,{vol:vol||.09}); tone(m,at,d,{type:"square",vol:(vol||.09)*.35}) });
+const clap=(at,n,len)=>{ for(let i=0;i<n;i++) hiss(at+Math.random()*len,.05+Math.random()*.06,{type:"bandpass",f:1300+Math.random()*2000,vol:.05}) };
+const buzz=p=>{ try{ if(sound&&navigator.vibrate) navigator.vibrate(p) }catch(e){} };
+const PENTA=[0,2,4,7,9,12,14,16,19,21];
+const sfx={
+  tap:()=>tone(86,0,.045,{vol:.05}),
+  ok:s=>{ const b=72+PENTA[Math.min(Math.max(s,1),10)-1]; run([b,b+4,b+7],.055,.15,{vol:.13}); hiss(.1,.1,{f:8000,vol:.025}) },   // climbs with the streak
+  combo:m=>{ run(m>=3?[76,79,84,88,91]:[72,76,79,84],.065,.22,{type:"square",vol:.06},.12); clap(.2,m>=3?16:9,.5) },
+  no:()=>{ tone(47,0,.32,{type:"sawtooth",vol:.1,to:40}); tone(41,.03,.3,{type:"square",vol:.05,to:35}) },
+  gold:()=>run([84,88,91,96,100,103],.055,.28,{type:"sine",vol:.08}),
+  tick:f=>tone(f?98:93,0,.05,{type:"square",vol:.045}),
+  ice:()=>{ tone(100,0,.55,{type:"sine",vol:.09,to:76}); hiss(0,.5,{f:7000,vol:.035}) },
+  swap:()=>hiss(0,.26,{type:"bandpass",f:500,to:5000,vol:.1}),
+  count:go=>{ if(go){ chord([72,76,79,84],0,.5,.08); tone(60,0,.25,{type:"sine",vol:.28,to:36}); clap(.05,8,.35) } else { tone(72,0,.15,{type:"square",vol:.07}); tone(57,0,.16,{type:"sine",vol:.24,to:38}) } },
+  win:t=>{ if(t==="g"){ run([67,72,76],.11,.15,{type:"square",vol:.07}); chord([72,76,79,84],.34,.8); run([96,100,103,108],.07,.25,{type:"sine",vol:.05},.5); clap(.3,30,1.3) }
+           else if(t==="s"){ run([72,76],.11,.15,{type:"square",vol:.07}); chord([72,76,79],.24,.55); clap(.25,13,.7) }
+           else { run([72,76],.12,.18,{vol:.11}); tone(79,.24,.4,{vol:.11}); clap(.3,5,.4) } },
+  promo:()=>{ tone(60,0,.5,{type:"sawtooth",vol:.05,to:84}); chord([79,84,88],.45,.5,.07) },
+  final:()=>{ run([67,72,76,79],.1,.14,{type:"square",vol:.07}); chord([72,76,79,84],.42,.5); chord([77,81,84,89],.95,.45); chord([79,84,88,91,96],1.42,1.2); clap(.4,60,2.6) }
+};
+/* a light dance loop while a stage runs: it speeds up in the last ten seconds and holds its breath while time is frozen */
+const CH3=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]], MUS={timer:null,step:0,next:0};
+function musicStep(i,at,fast){ const s=i%16, c=CH3[(i>>4)%4];
+  if(s%4===0){ tone(60,at,.13,{type:"sine",vol:.2,to:38}); tone(c[0]-12,at,.2,{type:"square",vol:.035}) }
+  if(s%4===2) hiss(at,.035,{f:9000,vol:.03});
+  if(s%8===4) hiss(at,.09,{type:"bandpass",f:1900,vol:.06});
+  if(s%4===3) tone(c[0]-12,at,.1,{type:"square",vol:.03});
+  if(s%2===0) tone(c[(s>>1)%3]+12,at,.09,{type:"square",vol:fast?.04:.028});
+  if(fast&&s%2===1) hiss(at,.02,{f:10000,vol:.02}) }
+function musicStop(){ if(MUS.timer){ clearInterval(MUS.timer); MUS.timer=null } }
+function musicStart(){ musicStop(); if(sound<2||!audio()) return; MUS.step=0; MUS.next=ac.currentTime+.06;
+  MUS.timer=setInterval(()=>{ if(!G||!ac||sound<2) return musicStop();
+    if(MUS.next<ac.currentTime) MUS.next=ac.currentTime+.05;
+    while(MUS.next<ac.currentTime+.2){ const fast=G.time<=10; if(!(G.frozen>0)) musicStep(MUS.step,MUS.next-ac.currentTime,fast); MUS.next+=fast?.1:.118; MUS.step++ } },50) }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("button"); if(b&&!b.classList.contains("bin")) sfx.tap() },true);
+
+/* ---------- shared ranking ----------
+   Two homes for the board, picked by where the page is hosted:
+   "api"  the page's own site (/api/scores): any visitor is saved, no account needed.
+   "art"  a Claude Artifact: saved for signed-in viewers who may write, live-only for the rest. */
+const NET={host:window.claude&&window.claude.use?"art":/^https?:$/.test(location.protocol)?"web":"file",
+  mode:"none",state:"local",err:"",busy:0,uid:null,db:null,room:null,owner:false,canWrite:null,inRoom:false,
+  mine:null,docs:{},peers:[],api:[],rows:[],admin:null,hint:"",loaded:false};
+const code=e=>String((e&&(e.code||e.message))||"error").slice(0,40);
+const setState=(s,err)=>{ NET.state=s; NET.err=err||"" };
+const canAdmin=()=>(NET.mode==="api"&&!!NET.admin)||(NET.mode==="art"&&NET.owner&&!!NET.db);
+/* one document per account, one entry per contestant (device): {players:{pid:{name,score,done,stages,at}}} */
+const playersOf=v=>{ if(!v||typeof v!=="object") return {}; if(v.players&&typeof v.players==="object") return v.players;
+  if(typeof v.score==="number") return {main:{name:v.name,score:v.score,done:v.done,stages:v.stages,at:v.at}}; return {} };
+function myRow(){ return {name:P.name.slice(0,30),score:total(),done:doneCount(),stages:P.stages,at:Date.now()} }
+
+let queue=Promise.resolve();
+function pushScore(){ NET.busy++; queue=queue.then(doPush).catch(()=>{}).then(()=>{ NET.busy--; rebuild() }); return queue; }
+async function doPush(){
+  if(!P.name) return;
+  if(NET.mode==="api") return apiPush();
+  if(NET.mode!=="art") return;
+  if(NET.room){ try{ await NET.room.presence({pid:P.id,n:P.name.slice(0,30),s:total(),d:doneCount()}); NET.inRoom=true }catch(e){ NET.inRoom=false } }
+  const fallback=()=>NET.inRoom?"live":"readonly";
+  if(!NET.db||!NET.uid) return setState(fallback());
+  if(!NET.mine){ try{ const d=await NET.db.doc("scores/"+NET.uid).get(); NET.mine=playersOf(d.exists?d.data():null) }catch(e){ return setState("error",code(e)) } }
+  if(NET.mine[P.id]&&NET.mine[P.id].x) return setState("removed");
+  if(NET.canWrite===false) return setState(fallback());
+  const next={...NET.mine,[P.id]:myRow()};
+  try{ await NET.db.doc("scores/"+NET.uid).set({players:next,at:Date.now()}); NET.mine=next; setState("saved") }
+  catch(e){ const c=code(e);
+    if(c==="not_granted"||c==="revoked"||(c==="invalid_argument"&&NET.canWrite!==true)){ NET.canWrite=false; setState(fallback(),c) }
+    else setState("error",c) }
+}
+/* keep this device and the saved copy in step: adopt stages saved elsewhere, re-send what the board lacks */
+function reconcile(){
+  if(NET.mode!=="art"||!NET.mine||!P.name) return;
+  const sv=NET.mine[P.id];
+  if(sv&&sv.x) return setState("removed");
+  let ch=false;
+  if(sv&&sv.stages) for(const n in sv.stages) if(!P.stages[n]&&CH[n-1]){ P.stages[n]=sv.stages[n]; ch=true }
+  if(ch){ store.set("player",P); refresh() }
+  if(!NET.busy&&NET.canWrite!==false&&NET.state!=="error"&&(!sv||doneCount()>(sv.done|0)||sv.name!==P.name.slice(0,30))) pushScore();
+}
+async function artInit(){
+  NET.mode="art"; setState("connecting");
+  const use=n=>window.claude.use(n).catch(()=>null);
+  const [db,user,room]=await Promise.all([use("db"),use("user"),use("room")]);
+  NET.db=db; NET.room=room;
+  if(user){ try{NET.uid=await user.id()}catch(e){} try{NET.owner=!!(await user.isOwner())}catch(e){} try{NET.canWrite=await user.can("data.write")}catch(e){} }
+  if(!db&&!room){ NET.mode="none"; setState("signedout"); return rebuild() }
+  if(!db) NET.loaded=true;
+  if(db&&NET.uid){ try{ const d=await db.doc("scores/"+NET.uid).get(); NET.mine=playersOf(d.exists?d.data():null) }catch(e){ NET.err=code(e) } }
+  if(db) db.collection("scores").onSnapshot(snap=>{ const docs={}; snap.docs.forEach(d=>{ docs[d.id]=playersOf(d.data()) }); NET.docs=docs; NET.loaded=true;
+    if(NET.uid&&docs[NET.uid]) NET.mine=docs[NET.uid]; reconcile(); rebuild() }, e=>{ NET.err=code(e); NET.loaded=true; rebuild() });
+  if(room) room.onPeers(ch=>{ NET.peers=ch.peers; rebuild() },()=>{});
+  refresh(); pushScore();
+}
+async function api(body){
+  const r=await fetch("/api/scores",body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+  const j=await r.json(); if(!j||typeof j!=="object") throw new Error("bad_reply"); NET.loaded=true;
+  if(Array.isArray(j.rows)) NET.api=j.rows; return j;
+}
+async function apiPush(){
+  try{ const j=await api({id:P.id,name:P.name.slice(0,30),score:total(),done:doneCount(),e:P.e==null?null:P.e});
+    if(j.ok){ if(P.k!==j.k||P.e!==j.e){ P.k=j.k; P.e=j.e; store.set("player",P) } setState("saved") }
+    else if(j.reason==="no_store"){ NET.hint=j.hint||""; setState("nostore") }
+    else if(j.reason==="removed"||j.reason==="reset") setState(j.reason);
+    else setState("error",j.reason||"error");
+  }catch(e){ setState("error","network") }
+}
+async function apiPull(){ let ok=true; try{ const j=await api(); if(!j.ok&&j.reason==="no_store"){ NET.hint=j.hint||""; setState("nostore") } }catch(e){ ok=false } rebuild(); return ok; }
+async function apiInit(){
+  NET.mode="api"; setState("connecting");
+  const m=location.hash.match(/admin=([^&]+)/);
+  if(m){ try{ sessionStorage.setItem("farz3:admin",decodeURIComponent(m[1])) }catch(e){} try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){} }
+  try{ NET.admin=sessionStorage.getItem("farz3:admin") }catch(e){}
+  await apiStart();
+  // refresh the names while someone is actually there; a tab left open stops asking after five quiet minutes
+  let lastAct=Date.now(); ["pointerdown","keydown"].forEach(t=>addEventListener(t,()=>{ lastAct=Date.now() },{passive:true}));
+  setInterval(()=>{ if(!boardHook||document.visibilityState!=="visible"||NET.state==="nostore"||Date.now()-lastAct>3e5) return; NET.state==="unreach"?apiStart():apiPull() },8000);
+}
+/* first contact with the board; when it fails the page says so and tries again by itself */
+async function apiStart(){
+  if(!(await apiPull())){ setState("unreach"); return rebuild() }
+  if(NET.state==="unreach") setState("connecting");
+  if(NET.admin){ try{ const j=await api({op:"check",admin:NET.admin}); if(!j.ok) NET.admin=null }catch(e){ NET.admin=null } }
+  if(NET.state!=="nostore"&&!P.name) setState("local");
+  refresh(); pushScore();
+}
+function rebuild(){
+  const m=new Map();
+  if(NET.mode==="art"){
+    for(const uid in NET.docs){ const pl=NET.docs[uid]; for(const pid in pl){ const v=pl[pid]; if(!v||v.x||typeof v.score!=="number") continue;
+      const key=uid+"/"+pid; m.set(key,{key,uid,pid,name:String(v.name||"").slice(0,30),score:v.score,done:v.done|0,me:uid===NET.uid&&pid===P.id,live:false,saved:true}) } }
+    NET.peers.forEach(p=>{ const v=p.presence||{}; if(typeof v.s!=="number"||!v.n) return;
+      const key=(p.by||"peer:"+p.peer)+"/"+(v.pid||""), prev=m.get(key), gone=p.by&&NET.docs[p.by]&&NET.docs[p.by][v.pid]&&NET.docs[p.by][v.pid].x;
+      if(prev){ prev.live=true; if(v.s>prev.score){ prev.score=v.s; prev.done=v.d|0 } }
+      else if(!gone) m.set(key,{key,name:String(v.n).slice(0,30),score:v.s,done:v.d|0,me:!!p.isMe&&v.pid===P.id,live:true}) });
+  }else if(NET.mode==="api"){
+    NET.api.forEach(r=>{ if(r&&r.k) m.set(r.k,{key:r.k,name:String(r.n||""),score:r.s|0,done:r.d|0,me:!!P.k&&r.k===P.k,live:!!r.live,saved:true}) });
+  }
+  let me=[...m.values()].find(r=>r.me);
+  if(P.name){ if(!me){ me={key:"local",me:true,live:false}; m.set("local",me) } me.name=P.name; me.score=total(); me.done=doneCount() }
+  NET.rows=[...m.values()].sort((a,b)=>b.score-a.score||b.done-a.done||(a.me?-1:b.me?1:0));
+  refreshBoard();
+}
+async function delRow(key){
+  const r=NET.rows.find(x=>x.key===key); if(!r||!canAdmin()) return;
+  try{
+    if(NET.mode==="api") await api({op:"del",k:key,admin:NET.admin});
+    else if(r.uid){ const pl={...NET.docs[r.uid]}; pl[r.pid]={x:1,at:Date.now()};      // a marker, so the row does not come back by itself
+      await NET.db.doc("scores/"+r.uid).set({players:pl,at:Date.now()}); NET.docs[r.uid]=pl; if(r.uid===NET.uid) NET.mine=pl }
+  }catch(e){ NET.err=code(e) }
+  reconcile(); rebuild();
+}
+async function resetBoard(){ try{ const j=await api({op:"reset",admin:NET.admin}); if(j.ok){ P={id:newId(),name:P.name,stages:{}}; store.set("player",P) } }catch(e){} await pushScore(); }
+function restart(){ P={id:newId(),name:P.name,stages:{}}; store.set("player",P); setState("connecting"); pushScore(); map(); }
+
+let boardHook=null, delAsk=null, resetAsk=false, newAsk=false;
+function refreshBoard(){ if(boardHook) boardHook(); }
+function boardHTML(limit,adm,only){
+  const rows=NET.rows, myIdx=rows.findIndex(r=>r.me), can=adm&&canAdmin();
+  const line=(r,i)=>{ const del=can&&r.saved?`<button class="x" data-del="${esc(r.key)}">${delAsk===r.key?"تأكيد الحذف":"حذف"}</button>`:"";
+    return `<div class="rk${r.me?" me":""}${del?" adm":""}"><span class="p">${ar(i+1)}</span><span class="n">${esc(r.name)}${r.me?" (أنت)":""}<small>${r.done>=TOTAL?"أنهى المراحل الـ١٦":"أنهى "+ar(r.done)+" من ١٦"}${r.live?' · <span class="live">يلعب الآن</span>':""}</small></span><span class="s">${ar(r.score)}</span>${del}</div>` };
+  let h=rows.slice(0,limit||rows.length).map(line).join("");
+  if(limit && myIdx>=limit && !only) h+=`<div class="foot">…</div>`+line(rows[myIdx],myIdx);
+  return {html:h||'<div class="foot">لا توجد نتائج بعد.</div>',rank:myIdx+1,count:rows.length};
+}
+const myRank=()=>NET.rows.findIndex(r=>r.me)+1;
+/* why the shared names cannot be shown here, in plain words ("" when nothing stands in the way) */
+function leadWhy(){
+  const s=NET.state;
+  if(s==="nostore") return NET.hint==="redis_url"
+    ?"أسماء المتسابقين لا تظهر، لأن قاعدة البيانات المربوطة بهذا الموقع ليست من نوع Upstash Redis. للمعلم: من مشروعك في Vercel افتح Storage وأضف Upstash Redis ثم اضغط Redeploy."
+    :"أسماء المتسابقين لا تظهر بعد، لأن لوحة الترتيب لم تُربط بقاعدة بيانات على هذا الموقع. للمعلم: من مشروعك في Vercel افتح Storage وأضف Upstash Redis ثم اضغط Redeploy.";
+  if(s==="unreach") return 'تعذّر الوصول إلى لوحة الترتيب الآن، وسأحاول من جديد تلقائيًا. <button id="rt">أعد المحاولة</button>';
+  if(s==="signedout") return "أسماء المتسابقين على هذا الرابط تظهر لمن سجّل الدخول إلى Claude بحساب شورك معه الرابط.";
+  if(NET.host==="file") return "هذه نسخة محفوظة على الجهاز. أسماء المتسابقين تظهر على رابط اللعبة فقط.";
+  return "";
+}
+/* the leaders, shown from the first screen on: welcome, stage map and after every stage */
+function drawLeaders(sel,limit,title,o){
+  const el=$(sel); if(!el) return; o=o||{};
+  const shared=(NET.mode==="api"||NET.mode==="art")&&NET.state!=="nostore"&&NET.state!=="unreach", why=leadWhy();
+  let h="";
+  if(shared&&NET.rows.length){ h=`<div class="board mini${o.tight?" tight":""}">${boardHTML(limit,false,o.only).html}</div>`;
+    if(o.more&&NET.rows.length>limit) h+=`<button class="ghost sm" type="button" id="all">عرض كل المتسابقين (${ar(NET.rows.length)})</button>` }
+  else if(why){ if(!o.quiet) h=`<div class="note warn">${why}</div>` }
+  else if((NET.mode==="api"||NET.mode==="art")&&!NET.loaded) h=`<div class="foot">جارٍ تحميل أسماء المتسابقين…</div>`;
+  else if(shared) h=`<div class="foot">لا أسماء في اللوحة بعد. كن أول المتصدرين!</div>`;
+  el.innerHTML=h?`<div class="seclabel">${title}</div>${h}`:"";
+  const all=$("#all"); if(all) all.onclick=board; bindNote();
+}
+/* tell the player plainly where their result lives, instead of failing silently */
+function noteHTML(){
+  const s=NET.state; let c="warn", h;
+  if(s==="saved"){ c="ok"; h="نتيجتك محفوظة في لوحة الترتيب المشتركة، ويراها كل من يفتح هذا الرابط." }
+  else if(s==="connecting"){ c=""; h="جارٍ الاتصال بلوحة الترتيب…" }
+  else if(s==="live") h="يراك زملاؤك في اللوحة ما دامت هذه الصفحة مفتوحة فقط. صلاحيتك على هذا الرابط «مشاهدة»، فلا تُحفظ نتيجتك فيها.";
+  else if(s==="readonly") h="ترى لوحة الترتيب، لكن نتيجتك لا تُضاف إليها لأن صلاحيتك على هذا الرابط «مشاهدة» فقط. نتيجتك محفوظة على هذا الجهاز.";
+  else if(s==="removed") h="حُذفت نتيجتك من لوحة الترتيب. غيّر الاسم من خريطة المراحل لتعود إليها.";
+  else if(s==="reset") h='بدأ المعلم مسابقة جديدة، ونتيجتك السابقة لا تدخل فيها. <button id="rs">ابدأ المسابقة الجديدة</button>';
+  else if(s==="nostore") h="لوحة الترتيب المشتركة لم تُربط بعد بقاعدة بيانات على هذا الموقع، فلا تظهر فيها أسماء المتسابقين. نتيجتك محفوظة على هذا الجهاز.";
+  else if(s==="unreach") h='تعذّر الوصول إلى لوحة الترتيب الآن. نتيجتك محفوظة على هذا الجهاز. <button id="rt">أعد المحاولة</button>';
+  else if(s==="error") h=`تعذّر حفظ نتيجتك في لوحة الترتيب (${esc(NET.err)}). نتيجتك محفوظة على هذا الجهاز. <button id="rt">أعد المحاولة</button>`;
+  else if(s==="signedout") h="نتيجتك محفوظة على هذا الجهاز فقط. اللوحة المشتركة على هذا الرابط تحتاج تسجيل الدخول إلى Claude بحساب شورك معه الرابط.";
+  else { c=""; h="نتيجتك محفوظة على هذا الجهاز فقط." }
+  return `<div class="note ${c}">${h}</div>`;
+}
+function bindNote(){ const rt=$("#rt"); if(rt) rt.onclick=()=>{ const again=NET.state==="unreach"; setState("connecting"); refreshBoard(); again?apiStart():pushScore() }; const rs=$("#rs"); if(rs) rs.onclick=restart; }
+
+/* ---------- sticker art + confetti ---------- */
+const TIERS={g:{l:"ذهبي",c:"var(--gold)",k:"var(--gold-ink)"},s:{l:"فضي",c:"var(--silver)",k:"var(--silver-ink)"},b:{l:"برونزي",c:"var(--bronze)",k:"var(--bronze-ink)"}};
+function sticker(n,tier){
+  const c=TIERS[tier].c, rays=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${60+Math.cos(a)*46}" y1="${60+Math.sin(a)*46}" x2="${60+Math.cos(a)*56}" y2="${60+Math.sin(a)*56}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`}).join("");
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="ملصق ${esc(STK[n])} ${TIERS[tier].l}">${rays}<circle cx="60" cy="60" r="42" fill="${c}"/><circle cx="60" cy="60" r="35" fill="var(--stk-bg)"/><circle cx="60" cy="60" r="35" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 4"/><text x="60" y="58" text-anchor="middle" font-family="Lalezar,Readex Pro,sans-serif" font-size="30" fill="var(--stk-num)">${ar(n)}</text><text x="60" y="80" text-anchor="middle" font-family="Readex Pro,sans-serif" font-weight="700" font-size="${STK[n].length>11?7.6:9}" fill="var(--stk-ink)">${esc(STK[n])}</text></svg>`;
+}
+function confetti(n){
+  try{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return }catch(e){}
+  const w=document.createElement("div"); w.className="confetti"; w.setAttribute("aria-hidden","true");
+  const cols=["var(--sun)","var(--aqua)","var(--hot)","var(--orange)","var(--sky)","#fff"];
+  for(let i=0;i<(n||60);i++){ const p=document.createElement("i"); p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s`; w.appendChild(p) }
+  document.body.appendChild(w); setTimeout(()=>{ if(w.parentNode) w.parentNode.removeChild(w) },4300);
+}
+
+/* ---------- screens ---------- */
+let G=null, tick=null, view="";
+function stopTimer(){ if(tick){clearInterval(tick);tick=null} musicStop() }
+function refresh(){ if(view==="map") map(); else if(view==="welcome") drawCont(); }
+
+function welcome(){
+  view="welcome"; stopTimer();
+  boardHook=()=>{ if(view==="welcome") drawLeaders("#wb",5,NET.rows.length>=5?"الخمسة الأوائل":"المتصدرون الآن",{only:true,tight:true}) };
+  app.innerHTML=`
+  <div class="brand"><span><b>مسابقة</b> · ١٦ مرحلة · ٥٠٠ بطاقة</span></div>
+  <div class="hero start"><h1>${GA} <span>${GB}</span></h1>
+   <p>سجّل اسمك ونافس زملاءك على الصدارة.</p></div>
+  <div class="lead" id="wb"></div>
+  <form class="panel" id="f">
+    <label class="field" for="nm">اكتب اسمك كما تريد أن يظهر في لوحة الترتيب
+      <input id="nm" name="nm" maxlength="30" autocomplete="name" placeholder="مثال: نورة العتيبي" value="${esc(P.name)}"></label>
+    <div class="err" id="er" aria-live="polite"></div>
+    <button class="cta" type="submit">${P.name?"احفظ الاسم":"ابدأ المسابقة"}</button>
+  </form>
+  <div id="cont"></div>
+  <div class="rules"><div><b>١٦</b>مرحلة</div><div><b>×٣</b>مضاعف التتابع</div><div><b>١٦</b>ملصقًا تجمعها</div></div>
+  <div class="foot wide">مرحلة لكل موضوع. في كل مرحلة ١٠ بطاقات تُسحب عشوائيًا من بنك فيه ٥٠٠ بطاقة، ولديك ٦٠ ثانية لتضع كل بطاقة في صندوقها الصحيح.</div>
+  <div class="foot">الإصدار ${VER}</div>`;
+  $("#f").addEventListener("submit",e=>{e.preventDefault(); const v=$("#nm").value.replace(/\s+/g," ").trim();
+    if(v.length<2){ $("#er").textContent="اكتب اسمك (حرفان على الأقل)."; return }
+    if(NET.state==="removed"){ P.id=newId(); delete P.k; setState("connecting") }
+    P.name=v; save(); map(); });
+  drawCont(); boardHook();
+}
+/* same account, new device: offer to carry on as a contestant saved earlier */
+function drawCont(){
+  const c=$("#cont"); if(!c) return;
+  const list=(P.name||!NET.mine)?[]:Object.entries(NET.mine).filter(([id,v])=>v&&!v.x&&v.name&&id!==P.id);
+  c.innerHTML=list.length?`<div class="panel cont"><div class="seclabel">لعبت من قبل بهذا الحساب؟ تابِع من حيث توقفت:</div>${list.map(([id,v])=>`<button class="ghost" type="button" data-pid="${esc(id)}">${esc(v.name)} · أنهى ${ar(v.done|0)} من ١٦</button>`).join("")}</div>`:"";
+  c.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{ const v=NET.mine[b.dataset.pid]; if(!v) return;
+    P={id:b.dataset.pid,name:String(v.name),stages:v.stages&&typeof v.stages==="object"?v.stages:{}}; save(); map() });
+}
+
+function map(){
+  view="map"; stopTimer(); G=null;
+  const nx=nextStage(), dc=doneCount(), t=total(), nt=nextTitle(t), st=NET.state;
+  app.innerHTML=`
+  <div class="brand"><span><b>${GAME}</b></span><span style="display:flex;gap:6px"><button class="iconbtn" id="snd">${SND[sound]}</button><button class="iconbtn" id="rn">تغيير الاسم</button></span></div>
+  <div class="who"><div><div class="seclabel">المتسابق</div><div class="nm"></div><div class="rank-title">${esc(titleOf(t)[1])}</div></div><div class="tot"><b>${ar(t)}</b>مجموع النقاط</div></div>
+  <div class="progress" aria-label="التقدم"><i style="width:${dc/TOTAL*100}%"></i></div>
+  <div class="ladder"><span class="chip" id="chip"></span><span>${nt?`يبقى ${ar(nt[0]-t)} نقطة للقب «${esc(nt[1])}»`:"وصلت إلى أعلى لقب"}</span></div>
+  ${st==="reset"||st==="removed"||st==="error"?noteHTML():""}
+  ${nx?`<button class="cta beat" id="go">ابدأ المرحلة ${ORD[nx]}: ${esc(CH[nx-1].t)}</button>`:`<button class="cta beat" id="fin">أنهيت المراحل الـ١٦ · اعرض نتيجتي النهائية</button>`}
+  <div class="lead" id="mb"></div>
+  <div class="seclabel">ملصقاتك (${ar(dc)} من ١٦)</div>
+  <div class="map">${CH.map(c=>{const s=P.stages[c.n];
+    if(s) return `<button class="stg done" data-n="${c.n}" title="${esc(c.t)}" aria-label="تدرّب على الموضوع ${ORD[c.n]}: ${esc(c.t)}">${sticker(c.n,s.t)}</button>`;
+    const cls=c.n===nx?"next":"lock";
+    return `<div class="stg ${cls}" aria-label="المرحلة ${ORD[c.n]}${cls==="lock"?" (مقفلة)":""}"><span class="num">${ar(c.n)}</span><span class="lbl">${esc(c.t)}</span></div>`}).join("")}</div>
+  ${dc?`<div class="foot">المس أي ملصق حصلت عليه لتتدرب على موضوعه ببطاقات جديدة. نقاط التدريب لا تدخل في الترتيب.</div>`:""}
+  <div class="row"><button class="ghost" id="lb">لوحة الترتيب</button><button class="ghost" id="hw">طريقة اللعب</button></div>
+  ${canAdmin()?`<button class="ghost" id="nw">${newAsk?"اضغط مرة أخرى للتأكيد":"متسابق جديد على هذا الجهاز (للمعلم)"}</button>`:""}`;
+  $(".who .nm").textContent=P.name;
+  if(nx) $("#go").onclick=()=>start(nx); else $("#fin").onclick=final;
+  app.querySelectorAll(".stg.done").forEach(b=>b.onclick=()=>start(+b.dataset.n,true));
+  $("#lb").onclick=board; $("#hw").onclick=howto; $("#rn").onclick=welcome; bindNote();
+  $("#snd").onclick=e=>{ sound=sound?sound-1:2; store.set("sound",sound); e.target.textContent=SND[sound]; sfx.tap() };
+  const nw=$("#nw"); if(nw) nw.onclick=()=>{ if(!newAsk){ newAsk=true; return map() } newAsk=false; P={id:newId(),name:"",stages:{}}; store.set("player",P); welcome() };
+  const adm=canAdmin();
+  boardHook=()=>{ if(view!=="map") return; if(NET.state!==st||canAdmin()!==adm) return map();
+    const c=$("#chip"), i=NET.rows.findIndex(r=>r.me); const off=!(NET.mode==="api"||NET.mode==="art")||NET.state==="nostore"||NET.state==="unreach";
+    if(c) c.textContent=off?"الترتيب المشترك غير متاح الآن":i>=0?`ترتيبك ${ar(i+1)} من ${ar(NET.rows.length)}`:"ترتيبك يظهر هنا";
+    drawLeaders("#mb",5,"المتصدرون الآن") };
+  boardHook(); window.scrollTo(0,0);
+}
+
+function howto(){
+  view="howto"; boardHook=null;
+  app.innerHTML=`<h2>طريقة اللعب</h2>
+  <div class="panel">
+   <div>• تظهر بطاقة، فضعها في صندوقها الصحيح بلمسة، أو اسحبها يمينًا أو يسارًا إذا كان هناك صندوقان.</div>
+   <div>• لكل مرحلة ٦٠ ثانية و١٠ بطاقات. كل إجابة صحيحة = ١٠٠ نقطة، ومكافأة سرعة حتى ٥٠ نقطة.</div>
+   <div>• ثلاث إجابات صحيحة متتالية تضاعف النقاط ×٢، وست إجابات ×٣.</div>
+   <div>• الخطأ يخصم ٥ ثوانٍ ويكسر التتابع، وتظهر لك الإجابة الصحيحة وتعريفها.</div>
+   <div>• في كل مرحلة <b>بطاقة ذهبية</b> واحدة نقاطها مضاعفة.</div>
+   <div>• لك مساعدتان في كل مرحلة، كل واحدة مرة واحدة: <b>تجميد الوقت</b> ٦ ثوانٍ، و<b>تبديل البطاقة</b> ببطاقة أخرى.</div>
+   <div>• إذا أنهيت البطاقات العشر قبل انتهاء الوقت فكل ثانية باقية = ١٠ نقاط، والعلامة الكاملة (١٠ من ١٠) = ٥٠٠ نقطة إضافية.</div>
+   <div>• تُلعب كل مرحلة مرة واحدة، وبعدها تحصل على ملصق: ذهبي (٩٠٪ فأكثر)، أو فضي (٧٠٪ فأكثر)، أو برونزي. يمكنك بعدها التدرب على الموضوع بلمس ملصقه، ونقاط التدريب لا تُحسب.</div>
+   <div>• كلما ارتفع مجموعك ترقّى لقبك: ${LADDER.map(l=>esc(l[1])).join("، ثم ")}.</div>
+   <div>• بعد المرحلة السادسة عشرة يظهر ترتيبك بين زملائك.</div>
+  </div>
+  <button class="cta" id="bk">رجوع</button>`;
+  $("#bk").onclick=map; window.scrollTo(0,0);
+}
+
+function board(){
+  view="board"; delAsk=null; resetAsk=false;
+  const draw=()=>{ if(view!=="board") return; const b=boardHTML(0,true);
+    app.innerHTML=`<div class="brand"><span><b>لوحة الترتيب</b></span><button class="iconbtn" id="bk">رجوع</button></div>
+    <h2>الأعلى نقاطًا</h2>
+    ${b.rank?`<div class="foot">ترتيبك: <b>${ar(b.rank)}</b> من ${ar(b.count)}</div>`:""}
+    ${noteHTML()}
+    <div class="board" id="bd">${b.html}</div>
+    ${canAdmin()?`<div class="seclabel">أدوات المعلم</div><div class="foot">زر «حذف» بجانب الاسم يزيله من اللوحة.</div>${NET.mode==="api"?`<button class="ghost" id="rz">${resetAsk?"اضغط مرة أخرى لحذف كل النتائج":"مسابقة جديدة (حذف كل النتائج)"}</button>`:""}`:""}`;
+    $("#bk").onclick=P.name?map:welcome; bindNote();
+    $("#bd").onclick=e=>{ const t=e.target.closest("[data-del]"); if(!t) return; const k=t.dataset.del; if(delAsk===k){ delAsk=null; delRow(k) } else { delAsk=k; draw() } };
+    const rz=$("#rz"); if(rz) rz.onclick=()=>{ if(resetAsk){ resetAsk=false; resetBoard() } else { resetAsk=true; draw() } }; };
+  boardHook=draw; draw(); window.scrollTo(0,0);
+}
+
+/* ---------- play ---------- */
+function buildDeck(n){
+  const c=CH[n-1], pool=[];
+  c.s.forEach(set=>set.c.forEach(k=>pool.push({c,set,text:k[0],ans:k[1]})));
+  const sh=shuffle(pool), deck=sh.slice(0,PER);
+  deck[1+(Math.random()*(PER-1)|0)].gold=true;          // one golden card, never the first
+  return {deck,spare:sh.slice(PER)};
+}
+function start(n,practice){
+  if(!practice&&P.stages[n]) return map();
+  view="play"; boardHook=null; stopTimer();
+  const d=buildDeck(n);
+  const g=G={n,practice:!!practice,deck:d.deck,spare:d.spare,i:0,score:0,streak:0,bestStreak:0,right:0,wrong:[],res:[],time:TIME,frozen:0,usedF:false,usedS:false,lock:true,shown:0};
+  app.innerHTML=`
+   <div class="hud"><div class="score" id="sc">${ar(0)}</div><div class="timebar" id="tb" role="progressbar" aria-label="الوقت المتبقي"><i id="tf" style="width:100%"></i></div><div class="combo" id="cb">×${ar(1)}</div></div>
+   <div class="meta"><span>المرحلة ${ORD[n]}${practice?' · <span class="tag">تدريب</span>':""}</span><span class="dots" id="dots">${G.deck.map(()=>"<i></i>").join("")}</span></div>
+   <div class="stage" id="stage"></div>
+   <div class="bins" id="bins"></div>
+   <div class="helpers"><button class="help" id="hf">❄ تجميد الوقت</button><button class="help" id="hs">⇄ تبديل البطاقة</button></div>
+   <div class="toast" id="toast" aria-live="polite">استعد…</div>`;
+  $("#hf").onclick=freeze; $("#hs").onclick=swap;
+  g.rank0=myRank();
+  if(!practice&&g.rank0>1){ const up=NET.rows[g.rank0-2]; $("#toast").textContent=`الحق «${up.name}»! يسبقك بفارق ${ar(Math.max(0,up.score-total()))} نقطة.` }
+  else if(!practice&&g.rank0===1&&NET.rows.length>1) $("#toast").textContent="أنت في الصدارة، حافظ عليها!";
+  const seq=["٣","٢","١","انطلق!"]; let i=0;                 // short countdown, then the clock starts
+  const step=()=>{ if(G!==g||view!=="play") return;
+    if(i===seq.length){ $("#toast").textContent="اسحب البطاقة نحو صندوقها، أو المس الصندوق."; return go() }
+    $("#stage").innerHTML=`<div class="count${i===3?" go":""}">${seq[i]}</div>`; sfx.count(i===3); i++; setTimeout(step,i===4?480:520) };
+  step();
+}
+function go(){
+  tick=setInterval(()=>{ if(!G) return;
+    if(G.frozen>0){ G.frozen-=.25; if(G.frozen<=0){ const tb=$("#tb"); if(tb) tb.classList.remove("ice") } }
+    else{ const was=G.time; G.time-=.25; if(G.time<=10&&G.time>0&&Math.ceil(G.time)!==Math.ceil(was)) sfx.tick(G.time<=5) }
+    drawTime(); if(G.time<=0) finish(); },250);
+  musicStart(); show();
+}
+function drawTime(){ const p=Math.max(0,G.time/TIME*100); $("#tf").style.width=p+"%"; $("#tb").classList.toggle("low",G.time<=10&&G.frozen<=0); }
+function mult(){ return G.streak>=6?3:G.streak>=3?2:1 }
+function dots(){ [...$("#dots").children].forEach((d,i)=>d.className=G.res[i]||(i===G.i?"cur":"")) }
+function freeze(){ if(!G||G.usedF||G.lock) return; G.usedF=true; G.frozen=6; $("#hf").disabled=true; $("#tb").classList.add("ice"); sfx.ice(); $("#toast").textContent="توقف الوقت ٦ ثوانٍ."; }
+function swap(){ if(!G||G.usedS||G.lock||!G.spare.length) return; G.usedS=true; $("#hs").disabled=true;
+  const nw=G.spare.pop(); nw.gold=G.deck[G.i].gold; G.deck[G.i]=nw; $("#toast").textContent="بطاقة جديدة."; sfx.swap(); show(); }
+function show(){
+  if(G.i>=G.deck.length) return finish();
+  const it=G.deck[G.i], nb=it.set.b.length; dots(); if(window.scrollY>0) window.scrollTo(0,0);
+  $("#stage").innerHTML=`<div class="card enter${it.gold?" gold":""}" id="card">${it.gold?'<span class="gd">★ بطاقة ذهبية · النقاط ×٢</span>':""}<span class="ch">الموضوع ${ORD[it.c.n]} · ${esc(it.c.t)}</span><div class="q">${esc(it.text)}</div>${nb===2?'<div class="hint">→ اسحب يمينًا أو يسارًا ←</div>':''}</div>`;
+  const bins=$("#bins"); bins.className="bins c"+nb;
+  bins.innerHTML=it.set.b.map((b,i)=>`<button class="bin" data-i="${i}">${esc(b[0])}<small>${ar(i+1)}</small></button>`).join("");
+  bins.querySelectorAll(".bin").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const k=$("#card"); if(k) k.classList.remove("enter")}));
+  G.shown=performance.now(); G.lock=false;
+  if(it.gold){ sfx.gold(); buzz([30,40,30]) }
+  if(nb===2) drag($("#card"));
+}
+function answer(i){
+  if(!G||G.lock) return; G.lock=true;
+  const it=G.deck[G.i], bins=[...document.querySelectorAll(".bin")], card=$("#card");
+  if(i===it.ans){
+    const m0=mult(); G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); G.right++; G.res[G.i]="ok";
+    const secs=(performance.now()-G.shown)/1000, speed=Math.max(0,Math.round(50*(1-Math.min(secs,5)/5)));
+    const pts=(100+speed)*mult()*(it.gold?2:1); G.score+=pts;
+    bins[i].classList.add("ok"); sfx.ok(G.streak); const up=mult()>m0; if(up){ sfx.combo(mult()); confetti(26) } floatTxt("+"+ar(pts)); $("#sc").textContent=ar(G.score);
+    const cb=$("#cb"); cb.textContent="×"+ar(mult()); cb.classList.add("pop"); setTimeout(()=>cb.classList.remove("pop"),200);
+    $("#toast").textContent=up?`تتابع ناري! النقاط الآن ×${ar(mult())}`:it.gold?"أحسنت! نقاط البطاقة الذهبية مضاعفة.":G.streak>=3?`تتابع ${ar(G.streak)} إجابات صحيحة`:"صحيح!";
+    flyTo(card,bins[i]); setTimeout(()=>{ if(!G) return; G.i++; show()},380);
+  }else{
+    G.streak=0; G.time=Math.max(0,G.time-5); drawTime(); G.res[G.i]="no";
+    G.wrong.push({it,picked:i});
+    bins[i].classList.add("no"); bins[it.ans].classList.add("reveal"); sfx.no(); buzz(120);
+    card.style.transform=""; card.classList.add("wrong"); floatTxt("−"+ar(5)+" ث",true);
+    $("#cb").textContent="×"+ar(1);
+    const b=it.set.b[it.ans];
+    $("#toast").innerHTML=`<b>الصحيح: ${esc(b[0])}</b><span>${esc(b[1])}</span>`;
+    try{ $("#toast").scrollIntoView({block:"nearest",behavior:"smooth"}) }catch(e){}
+    setTimeout(()=>{ if(!G) return; if(G.time<=0) return finish(); G.i++; show()},1900);
+  }
+}
+function floatTxt(t,minus){const f=document.createElement("div");f.className="float"+(minus?" minus":"");f.textContent=t;$("#stage").appendChild(f);setTimeout(()=>{ if(f.parentNode) f.parentNode.removeChild(f) },800)}
+function flyTo(card,bin){ if(!card) return; const a=card.getBoundingClientRect(), b=bin.getBoundingClientRect();
+  card.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top-a.top}px) scale(.25) rotate(${b.left<a.left?-12:12}deg)`; card.style.opacity="0"; }
+function drag(card){
+  let x0=null,dx=0; const bins=[...document.querySelectorAll(".bin")];
+  card.addEventListener("pointerdown",e=>{ if(G.lock) return; x0=e.clientX; dx=0; card.classList.add("dragging"); card.setPointerCapture(e.pointerId)});
+  card.addEventListener("pointermove",e=>{ if(x0===null) return; dx=e.clientX-x0; card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    bins[0].classList.toggle("lean",dx>40); bins[1].classList.toggle("lean",dx<-40)});
+  const up=()=>{ if(x0===null) return; card.classList.remove("dragging"); bins.forEach(b=>b.classList.remove("lean")); x0=null;
+    if(dx>70) answer(0); else if(dx<-70) answer(1); else card.style.transform=""; };
+  card.addEventListener("pointerup",up); card.addEventListener("pointercancel",up);
+}
+document.addEventListener("keydown",e=>{ if(view!=="play"||!G||!$("#bins")) return; const n=$("#bins").children.length;
+  const m={"1":0,"2":1,"3":2,"4":3,"١":0,"٢":1,"٣":2,"٤":3,"ArrowRight":0,"ArrowLeft":1};
+  if(e.key in m && m[e.key]<n){e.preventDefault();answer(m[e.key])} });
+
+const reviewHTML=g=>g.wrong.length?`<div class="seclabel">راجع ما فاتك</div><div class="review">${g.wrong.map(w=>{const b=w.it.set.b[w.it.ans];return `<div class="rev"><span class="rq">${esc(w.it.text)}</span><span class="ra">الصحيح: ${esc(b[0])} <span class="rd">(اخترت: ${esc(w.it.set.b[w.picked][0])})</span></span><span class="rd">${esc(b[1])}</span></div>`}).join("")}</div>`
+   : g.right<PER?`<div class="foot">انتهى الوقت قبل البطاقات كلها.</div>`:`<div class="foot">لا أخطاء في هذه المرحلة.</div>`;
+
+function finish(){
+  if(!G) return; stopTimer(); const g=G; G=null;
+  const acc=Math.round(g.right/PER*100), tier=acc>=90?"g":acc>=70?"s":"b"; sfx.win(tier); if(tier==="g") buzz([60,60,60,60,200]);
+  const tb=g.i>=g.deck.length?Math.floor(Math.max(0,g.time))*10:0, pb=g.right===PER?500:0, sum=g.score+tb+pb;
+  const stats=`<div class="stats"><div><b>${ar(g.right)}/${ar(PER)}</b>صحيحة</div><div><b>${ar(acc)}٪</b>الدقة</div><div><b>${ar(g.bestStreak)}</b>أطول تتابع</div></div>`;
+  view="reward";
+  if(g.practice){
+    app.innerHTML=`
+    <div class="brand"><span><b>تدريب · المرحلة ${ORD[g.n]}</b> · ${esc(CH[g.n-1].t)}</span></div>
+    <div class="panel reward"><div class="seclabel">نتيجة التدريب (لا تدخل في الترتيب)</div><div class="big">${ar(sum)}</div>${stats}</div>
+    <button class="cta" id="nx">تدريب آخر على هذا الموضوع</button>
+    <button class="ghost" id="mp">خريطة المراحل</button>${reviewHTML(g)}`;
+    $("#nx").onclick=()=>start(g.n,true); $("#mp").onclick=map; window.scrollTo(0,0); return;
+  }
+  const was=titleOf(total())[1];
+  P.stages[g.n]={s:sum,a:acc,t:tier}; save();
+  const now=titleOf(total())[1], last=!nextStage();
+  rebuild(); const r1=myRank(), climb=g.rank0>0&&r1>0&&r1<g.rank0;
+  app.innerHTML=`
+  <div class="brand"><span><b>المرحلة ${ORD[g.n]}</b> · ${esc(CH[g.n-1].t)}</span></div>
+  <div class="panel reward">
+    <div class="seclabel">حصلت على ملصق جديد</div>
+    <div class="stk">${sticker(g.n,tier)}</div>
+    <div class="tier" style="color:${TIERS[tier].k}">«${esc(STK[g.n])}» · ${TIERS[tier].l}</div>
+    <div class="big">+${ar(sum)}</div>
+    ${stats}
+    <div class="breakdown"><div><span>نقاط البطاقات</span><b>${ar(g.score)}</b></div>
+      ${tb?`<div class="plus"><span>مكافأة الوقت الباقي (${ar(tb/10)} ث)</span><b>+${ar(tb)}</b></div>`:""}
+      ${pb?`<div class="plus"><span>مكافأة العلامة الكاملة</span><b>+${ar(pb)}</b></div>`:""}</div>
+    ${now!==was?`<div class="promo">ترقية! لقبك الآن: ${esc(now)}</div>`:""}
+    ${climb?`<div class="promo">صعدت من المركز ${ar(g.rank0)} إلى المركز ${ar(r1)}!</div>`:""}
+    <div class="foot">مجموعك الآن: <b>${ar(total())}</b> نقطة · ${ar(doneCount())} من ١٦ مراحل</div>
+  </div>
+  <button class="cta" id="nx">${last?"اعرض ترتيبي النهائي":"المرحلة التالية: "+esc(CH[nextStage()-1].t)}</button>
+  <button class="ghost" id="mp">خريطة المراحل</button>
+  <div class="lead" id="rb"></div>${reviewHTML(g)}`;
+  $("#nx").onclick=()=> last?final():start(nextStage());
+  $("#mp").onclick=map; window.scrollTo(0,0);
+  boardHook=()=>{ if(view==="reward") drawLeaders("#rb",5,"الترتيب الآن",{quiet:true}) }; boardHook();
+  if(tier==="g"||now!==was) confetti(tier==="g"?80:40);
+  if(now!==was) setTimeout(sfx.promo,1300);
+}
+
+function final(){
+  view="final";
+  const draw=()=>{ if(view!=="final") return; const b=boardHTML(10), t=total(), st=Object.values(P.stages), cnt=k=>st.filter(s=>s.t===k).length;
+    let date=""; try{ date=new Date().toLocaleDateString("ar-SA",{dateStyle:"long"}) }catch(e){}
+    app.innerHTML=`
+    <div class="brand"><span><b>${GAME}</b> · النتيجة النهائية</span></div>
+    <div class="panel cert">
+      <div class="seclabel">${GAME}</div>
+      <h2 id="fn"></h2>
+      <div class="rank-title">${esc(titleOf(t)[1])}</div>
+      <div class="big">${ar(t)}</div>
+      <div class="tier">${b.rank?`الترتيب ${ar(b.rank)} من ${ar(b.count)}`:""}</div>
+      <div class="stats"><div><b>${ar(cnt("g"))}</b>ذهبي</div><div><b>${ar(cnt("s"))}</b>فضي</div><div><b>${ar(cnt("b"))}</b>برونزي</div></div>
+      <div class="foot">${esc(date)}${date?" · ":""}صوّر الشاشة لتشارك نتيجتك</div>
+    </div>
+    ${noteHTML()}
+    <div class="seclabel">العشرة الأوائل</div>
+    <div class="board">${b.html}</div>
+    <div class="map">${CH.map(c=>P.stages[c.n]?`<div class="stg done">${sticker(c.n,P.stages[c.n].t)}</div>`:"").join("")}</div>
+    <div class="row"><button class="ghost" id="lb">لوحة الترتيب كاملة</button><button class="ghost" id="mp">خريطة المراحل</button></div>`;
+    $("#fn").textContent=P.name; $("#mp").onclick=map; $("#lb").onclick=board; bindNote(); };
+  boardHook=draw; draw(); confetti(110); sfx.final(); window.scrollTo(0,0);
+}
+
+(P.name?map:welcome)();
+(NET.host==="art"?artInit():NET.host==="web"?apiInit():Promise.resolve()).catch(()=>{ setState("local"); rebuild() });
+</script>
+</body>
+</html>
